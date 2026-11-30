@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
       - name: Install Python dependencies
         working-directory: data.clementine-player.org
         run: uv pip install --system -r requirements.txt

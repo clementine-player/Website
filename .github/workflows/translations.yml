@@ -48,7 +48,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
       - name: Install Django
         run: uv pip install --system Django
       - name: Install the Transifex client
