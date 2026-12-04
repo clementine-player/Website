@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 14:00+0000\n"
+"POT-Creation-Date: 2026-11-30 23:50+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>, 2026\n"
 "Language-Team: Italian (http://app.transifex.com/davidsansome/clementine/language/it/)\n"
@@ -863,48 +863,56 @@ msgstr "Poiché include parte della memoria di Clementine, può contenere nomi d
 
 #: privacy.html:23
 msgid ""
+"It also lists the last few things Clementine did before it crashed, such as "
+"closing a playlist or connecting a device. These are described in fixed "
+"words written into Clementine, which never include your files, songs or "
+"anything else of yours."
+msgstr "Vengono inoltre elencate le ultime operazioni eseguite in Clementine prima dell'arresto anomalo, come la chiusura di una scaletta o la connessione di un dispositivo. Tali operazioni sono descritte mediante termini predefiniti integrati nel software, che non includono mai i tuoi file, i tuoi brani o qualsiasi altro tuo elemento personale."
+
+#: privacy.html:24
+msgid ""
 "Reports are sent to Sentry, which stores them for us in the EU, without the "
 "IP address they were sent from, and deletes them after at most 90 days."
 msgstr "Le segnalazioni vengono inviate a Sentry, che le archivia per noi nell'UE – senza l'indirizzo IP di provenienza – e le elimina dopo un massimo di 90 giorni."
 
-#: privacy.html:24
+#: privacy.html:25
 msgid ""
 "They are used only to fix crashes, and only Clementine's developers can see "
 "them."
 msgstr "Sono utilizzate esclusivamente per risolvere gli arresti anomali e solo gli sviluppatori di Clementine possono visualizzarle."
 
-#: privacy.html:26
+#: privacy.html:27
 msgid "Updates"
 msgstr "Aggiornamenti"
 
-#: privacy.html:28
+#: privacy.html:29
 msgid ""
 "On macOS, Clementine asks whether it may check for updates automatically."
 msgstr "Su macOS, Clementine chiede se può verificare automaticamente la presenza di aggiornamenti."
 
-#: privacy.html:29
+#: privacy.html:30
 msgid ""
 "Checking downloads a list of releases from data.clementine-player.org, which"
 " sees which version of Clementine you have."
 msgstr "La funzione di controllo degli scaricamenti recupera un elenco di versioni da data.clementine-player.org, che rileva quale versione di Clementine stai utilizzando."
 
-#: privacy.html:30
+#: privacy.html:31
 msgid ""
 "On Windows you can download new releases from this website, and on Linux "
 "your distribution's package manager updates Clementine."
 msgstr "Su Windows è possibile scaricare le nuove versioni da questo sito web, mentre su Linux Clementine viene aggiornato tramite il gestore dei pacchetti della propria distribuzione."
 
-#: privacy.html:32
+#: privacy.html:33
 msgid "Clementine's own services"
 msgstr "I servizi di Clementine"
 
-#: privacy.html:34
+#: privacy.html:35
 msgid ""
 "Some features use services the Clementine project runs at data.clementine-"
 "player.org:"
 msgstr "Alcune funzionalità utilizzano servizi gestiti dal progetto Clementine su data.clementine-player.org:"
 
-#: privacy.html:37
+#: privacy.html:38
 msgid ""
 "The artist information pane sends the name of the artist that's playing, and"
 " your language, to fetch a biography and photos. Our server looks them up "
@@ -913,7 +921,7 @@ msgid ""
 "again."
 msgstr "Il pannello con le informazioni sull'artista invia il nome dell'artista in riproduzione, insieme alla tua lingua, per recuperarne la biografia e le fotografie. Il nostro server effettua la ricerca su Google e Spotify per tuo conto – in modo che tali servizi vedano esclusivamente il nome dell'artista – e conserva i risultati per un certo periodo, così da non dover ripetere la richiesta."
 
-#: privacy.html:38
+#: privacy.html:39
 msgid ""
 "Signing in to Box or Dropbox returns to Clementine through our server, which"
 " passes a one-time sign-in code back to Clementine on your computer. "
@@ -921,124 +929,124 @@ msgid ""
 "used again."
 msgstr "L'accesso a Box o Dropbox avviene tramite il nostro server, che trasmette a Clementine, sul tuo computer, un codice di accesso monouso. A quel punto, Clementine effettua l'accesso direttamente al servizio e il codice non può più essere riutilizzato."
 
-#: privacy.html:39
+#: privacy.html:40
 msgid ""
 "The Rainy Mood background stream and the Icecast radio directory are opened "
 "through our server, which counts how many times each is used, without "
 "recording who used it."
 msgstr "Il flusso di sottofondo Rainy Mood e l'elenco di radio Icecast vengono aperti tramite il nostro server, che conteggia il numero di utilizzi di ciascuno, senza registrare chi li abbia utilizzati."
 
-#: privacy.html:42
+#: privacy.html:43
 msgid ""
 "These services run on Google Cloud, which keeps a log of the requests made "
 "to them, including the IP address they came from, for 30 days. We use the "
 "logs only to keep the services running."
 msgstr "Questi servizi sono eseguiti su Google Cloud, che conserva per 30 giorni un registro delle richieste ricevute, incluso l'indirizzo IP di provenienza. Utilizziamo tali registri esclusivamente per garantire il funzionamento dei servizi."
 
-#: privacy.html:44
+#: privacy.html:45
 msgid "Services you choose to use"
 msgstr "Servizi che decidi di utilizzare"
 
-#: privacy.html:46
+#: privacy.html:47
 msgid ""
 "Clementine sends requests straight to other services when you use the "
 "features that need them. Each sees your IP address and what Clementine asks "
 "it, and handles them under its own privacy policy:"
 msgstr "Quando utilizzi funzionalità che richiedono l'interazione con altri servizi, Clementine invia richieste direttamente a tali servizi. Ciascuno di essi riceve il tuo indirizzo IP e le informazioni richieste da Clementine, e li gestisce secondo la propria politica sulla riservatezza:"
 
-#: privacy.html:49
+#: privacy.html:50
 msgid ""
 "Last.fm: the songs you play, if you sign in to Last.fm and turn on "
 "scrobbling, and the song that's playing, when the song information pane "
 "shows information about it."
 msgstr "Last.fm: i brani che ascolti, se accedi a Last.fm e attivi lo scrobbling, e il brano in riproduzione, quando il pannello delle informazioni sul brano ne mostra i dettagli."
 
-#: privacy.html:50
+#: privacy.html:51
 msgid ""
 "Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
 "album covers: the artist and album."
 msgstr "Last.fm, MusicBrainz, Cover Art Archive e Discogs: ecco dove cercare le copertine degli album, in base ad artista e album."
 
-#: privacy.html:51
+#: privacy.html:52
 msgid ""
 "LRCLIB, when the song information pane shows lyrics: the song's title, "
 "artist, album and length."
 msgstr "LRCLIB, quando il riquadro delle informazioni sul brano mostra il testo: il titolo del brano, l'artista, l'album e la durata."
 
-#: privacy.html:52
+#: privacy.html:53
 msgid ""
 "AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
 " an audio fingerprint of the song, and the tags it finds."
 msgstr "AcoustID e MusicBrainz, quando chiedi a Clementine di completare i tag di un brano: un'impronta digitale audio del brano e i tag che vengono individuati."
 
-#: privacy.html:53
+#: privacy.html:54
 msgid ""
 "Internet radio, music and podcast services, such as SomaFM, Radio Browser, "
 "Jamendo, Magnatune, DI.fm and gpodder.net: what you browse, search for and "
 "play."
 msgstr "Servizi di radio via Internet, musica e podcast, come SomaFM, Radio Browser, Jamendo, Magnatune, DI.fm e gpodder.net: ciò che consulti, cerchi e riproduci."
 
-#: privacy.html:54
+#: privacy.html:55
 msgid ""
 "Cloud storage and music servers you connect, such as Google Drive, Dropbox, "
 "OneDrive, Box, Seafile, Subsonic and Plex: the requests for your music "
 "there."
 msgstr "Servizi di archiviazione cloud e server musicali che puoi collegare, come Google Drive, Dropbox, OneDrive, Box, Seafile, Subsonic e Plex: da qui provengono le richieste per la tua musica."
 
-#: privacy.html:57
+#: privacy.html:58
 msgid ""
 "The user names, passwords and sign-in tokens you give Clementine for these "
 "services are kept in Clementine's settings on your computer, and are sent "
 "only to the service they belong to."
 msgstr "I nomi utente, le password e i token di accesso che fornisci a Clementine per questi servizi vengono conservati nelle impostazioni di Clementine sul tuo computer e inviati esclusivamente al servizio a cui appartengono."
 
-#: privacy.html:59
+#: privacy.html:60
 msgid "Your local network"
 msgstr "La tua rete locale"
 
-#: privacy.html:61
+#: privacy.html:62
 msgid ""
 "Clementine finds AirPlay and Sonos speakers on your local network, and sends"
 " music only to the ones you choose."
 msgstr "Clementine individua i dispositivi AirPlay e gli altoparlanti Sonos sulla tua rete locale e invia la musica solo a quelli che scegli tu."
 
-#: privacy.html:62
+#: privacy.html:63
 msgid ""
 "If you turn on the network remote, Clementine Remote on your phone can "
 "control it, browse your library and download songs from it."
 msgstr "Se attivi il controllo remoto di rete, Clementine Remote sul tuo telefono può gestirlo, sfogliare la tua raccolta e scaricare brani da essa."
 
-#: privacy.html:63
+#: privacy.html:64
 msgid "This all stays on your local network."
 msgstr "Tutto questo rimane all'interno della tua rete locale."
 
-#: privacy.html:65
+#: privacy.html:66
 msgid "This website"
 msgstr "Questo sito web"
 
-#: privacy.html:67
+#: privacy.html:68
 msgid ""
 "This website has no analytics, advertising or cookies. It runs on Google "
 "Cloud, which keeps a log of the pages requested, including the IP address "
 "they came from, for 30 days."
 msgstr "Questo sito web non utilizza sistemi di analisi, pubblicità o cookie. È ospitato su Google Cloud, che conserva per 30 giorni un registro delle pagine richieste, incluso l'indirizzo IP di provenienza."
 
-#: privacy.html:68
+#: privacy.html:69
 msgid "Pages in Burmese load a font from Google Fonts."
 msgstr "Le pagine in birmano caricano un carattere da Google Fonts."
 
-#: privacy.html:69
+#: privacy.html:70
 msgid "Downloads come from GitHub, which has its own privacy policy."
 msgstr "Gli scaricamenti provengono da GitHub, che dispone di una propria informativa sulla riservatezza."
 
-#: privacy.html:71
+#: privacy.html:72
 msgid "More information"
 msgstr "Ulteriori informazioni"
 
-#: privacy.html:74
+#: privacy.html:75
 msgid "Clementine's source code, where you can check all of this"
 msgstr "Il codice sorgente di Clementine, dove puoi verificare tutto questo"
 
-#: privacy.html:75
+#: privacy.html:76
 msgid "Questions: open an issue on GitHub"
 msgstr "Domande: apri una segnalazione su GitHub"

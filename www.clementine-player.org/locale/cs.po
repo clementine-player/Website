@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 14:00+0000\n"
+"POT-Creation-Date: 2026-11-30 23:50+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
 "Last-Translator: fri, 2013-2015,2017,2026\n"
 "Language-Team: Czech (http://app.transifex.com/davidsansome/clementine/language/cs/)\n"
@@ -861,48 +861,56 @@ msgstr "Jelikož obsahuje část Clementininých vzpomínek, mohou v něm být u
 
 #: privacy.html:23
 msgid ""
+"It also lists the last few things Clementine did before it crashed, such as "
+"closing a playlist or connecting a device. These are described in fixed "
+"words written into Clementine, which never include your files, songs or "
+"anything else of yours."
+msgstr ""
+
+#: privacy.html:24
+msgid ""
 "Reports are sent to Sentry, which stores them for us in the EU, without the "
 "IP address they were sent from, and deletes them after at most 90 days."
 msgstr "Zprávy se odesílají do služby Sentry, která je za nás ukládá v EU bez IP adresy, ze které byly odeslány, a po uplynutí nejvíce 90 dnů je maže."
 
-#: privacy.html:24
+#: privacy.html:25
 msgid ""
 "They are used only to fix crashes, and only Clementine's developers can see "
 "them."
 msgstr "Slouží pouze k opravě chyb a mají k nim přístup pouze vývojáři hry Clementine."
 
-#: privacy.html:26
+#: privacy.html:27
 msgid "Updates"
 msgstr "Aktualizace"
 
-#: privacy.html:28
+#: privacy.html:29
 msgid ""
 "On macOS, Clementine asks whether it may check for updates automatically."
 msgstr "V systému macOS se aplikace Clementine zeptá, zda může automaticky kontrolovat dostupnost aktualizací."
 
-#: privacy.html:29
+#: privacy.html:30
 msgid ""
 "Checking downloads a list of releases from data.clementine-player.org, which"
 " sees which version of Clementine you have."
 msgstr "Kontrola stáhne seznam verzí ze stránky data.clementine-player.org, a zjistí, jakou verzi aplikace Clementine máte nainstalovanou."
 
-#: privacy.html:30
+#: privacy.html:31
 msgid ""
 "On Windows you can download new releases from this website, and on Linux "
 "your distribution's package manager updates Clementine."
 msgstr "Ve Windows si můžete nové verze stáhnout z této internetové stránky, zatímco v systému Linux se Clementine aktualizuje prostřednictvím správce balíčků vaší distribuce."
 
-#: privacy.html:32
+#: privacy.html:33
 msgid "Clementine's own services"
 msgstr "Vlastní služby Clementine"
 
-#: privacy.html:34
+#: privacy.html:35
 msgid ""
 "Some features use services the Clementine project runs at data.clementine-"
 "player.org:"
 msgstr "Některé funkce využívají služby, které projekt Clementine provozuje na adrese data.clementine-player.org:"
 
-#: privacy.html:37
+#: privacy.html:38
 msgid ""
 "The artist information pane sends the name of the artist that's playing, and"
 " your language, to fetch a biography and photos. Our server looks them up "
@@ -911,7 +919,7 @@ msgid ""
 "again."
 msgstr "Informační panel umělce odesílá jméno právě přehrávaného umělce a váš jazyk, aby bylo možné načíst jeho životopis a fotografie. Náš server tyto údaje za vás vyhledává na Google a Spotify, takže tyto služby vidí pouze jméno umělce, a výsledky uchovává po určitou dobu, aby se nemusel ptát znovu."
 
-#: privacy.html:38
+#: privacy.html:39
 msgid ""
 "Signing in to Box or Dropbox returns to Clementine through our server, which"
 " passes a one-time sign-in code back to Clementine on your computer. "
@@ -919,124 +927,124 @@ msgid ""
 "used again."
 msgstr "Při přihlášení ke službě Box nebo Dropbox se proces přesměruje přes náš server zpět do aplikace Clementine, která předá jednorázový přihlašovací kód zpět do aplikace Clementine na vašem počítači. Aplikace Clementine se poté přihlásí přímo do dané služby a tento kód již nelze znovu použít."
 
-#: privacy.html:39
+#: privacy.html:40
 msgid ""
 "The Rainy Mood background stream and the Icecast radio directory are opened "
 "through our server, which counts how many times each is used, without "
 "recording who used it."
 msgstr "Proud „Rainy Mood“ a adresář Icecast rádia se otevírají přes náš server, který počítá, kolikrát byl každý z nich použit, aniž by zaznamenával, kdo jej použil."
 
-#: privacy.html:42
+#: privacy.html:43
 msgid ""
 "These services run on Google Cloud, which keeps a log of the requests made "
 "to them, including the IP address they came from, for 30 days. We use the "
 "logs only to keep the services running."
 msgstr "Tyto služby běží na platformě Google Cloud, která po dobu 30 dnů uchovává záznamy o požadavcích směřovaných na tyto služby, včetně IP adres, ze kterých pocházejí. Tyto záznamy používáme výhradně k zajištění nepřetržitého chodu služeb."
 
-#: privacy.html:44
+#: privacy.html:45
 msgid "Services you choose to use"
 msgstr "Služby, které se rozhodnete využívat"
 
-#: privacy.html:46
+#: privacy.html:47
 msgid ""
 "Clementine sends requests straight to other services when you use the "
 "features that need them. Each sees your IP address and what Clementine asks "
 "it, and handles them under its own privacy policy:"
 msgstr "Aplikace Clementine odesílá požadavky přímo jiným službám, když používáte funkce, které to vyžadují. Každá z těchto služeb vidí vaši IP adresu a obsah požadavků, které jí Clementine zasílá, a zpracovává je v souladu se svými vlastními zásadami ochrany osobních údajů:"
 
-#: privacy.html:49
+#: privacy.html:50
 msgid ""
 "Last.fm: the songs you play, if you sign in to Last.fm and turn on "
 "scrobbling, and the song that's playing, when the song information pane "
 "shows information about it."
 msgstr "Last.fm: skladby, které přehráváte, pokud se přihlásíte k Last.fm a zapnete funkci odesílání dat, a skladba, která právě hraje, pokud o ní panel s informacemi o skladbě zobrazuje údaje."
 
-#: privacy.html:50
+#: privacy.html:51
 msgid ""
 "Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
 "album covers: the artist and album."
 msgstr "Last.fm, MusicBrainz, Cover Art Archive a Discogs – při hledání obalů alb: umělec a název alba."
 
-#: privacy.html:51
+#: privacy.html:52
 msgid ""
 "LRCLIB, when the song information pane shows lyrics: the song's title, "
 "artist, album and length."
 msgstr "LRCLIB, když se v panelu s informacemi o skladbě zobrazují texty: název skladby, umělec, album a délka."
 
-#: privacy.html:52
+#: privacy.html:53
 msgid ""
 "AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
 " an audio fingerprint of the song, and the tags it finds."
 msgstr "AcoustID a MusicBrainz – když požádáte Clementine o doplnění značek skladby: zvukový otisk skladby a značky, které najde."
 
-#: privacy.html:53
+#: privacy.html:54
 msgid ""
 "Internet radio, music and podcast services, such as SomaFM, Radio Browser, "
 "Jamendo, Magnatune, DI.fm and gpodder.net: what you browse, search for and "
 "play."
 msgstr "Internetové rádio, hudební a pořadové služby, jako jsou SomaFM, Radio Browser, Jamendo, Magnatune, DI.fm a gpodder.net: co procházíte, hledáte a přehráváte."
 
-#: privacy.html:54
+#: privacy.html:55
 msgid ""
 "Cloud storage and music servers you connect, such as Google Drive, Dropbox, "
 "OneDrive, Box, Seafile, Subsonic and Plex: the requests for your music "
 "there."
 msgstr "Serverová úložiště a hudební servery, ke kterým se připojujete, jako jsou Google Drive, Dropbox, OneDrive, Box, Seafile, Subsonic a Plex: žádosti o vaši hudbu uloženou na těchto serverech."
 
-#: privacy.html:57
+#: privacy.html:58
 msgid ""
 "The user names, passwords and sign-in tokens you give Clementine for these "
 "services are kept in Clementine's settings on your computer, and are sent "
 "only to the service they belong to."
 msgstr "Uživatelská jména, hesla a přihlašovací známky, které poskytnete aplikaci Clementine pro tyto služby, jsou uloženy v nastaveních aplikace Clementine na vašem počítači a jsou odesílány pouze do služby, ke které patří."
 
-#: privacy.html:59
+#: privacy.html:60
 msgid "Your local network"
 msgstr "Vaše místní síť"
 
-#: privacy.html:61
+#: privacy.html:62
 msgid ""
 "Clementine finds AirPlay and Sonos speakers on your local network, and sends"
 " music only to the ones you choose."
 msgstr "Aplikace Clementine vyhledá reproduktory AirPlay a Sonos ve vaší místní síti a přehrává hudbu pouze na těch, které si vyberete."
 
-#: privacy.html:62
+#: privacy.html:63
 msgid ""
 "If you turn on the network remote, Clementine Remote on your phone can "
 "control it, browse your library and download songs from it."
 msgstr "Pokud zapnete síťový dálkový ovladač, aplikace Clementine Remote ve vašem telefonu jej bude moci ovládat, procházet vaši knihovnu a stahovat z ní skladby."
 
-#: privacy.html:63
+#: privacy.html:64
 msgid "This all stays on your local network."
 msgstr "Všechno to zůstává ve vaší místní síti."
 
-#: privacy.html:65
+#: privacy.html:66
 msgid "This website"
 msgstr "Tato internetová stránka"
 
-#: privacy.html:67
+#: privacy.html:68
 msgid ""
 "This website has no analytics, advertising or cookies. It runs on Google "
 "Cloud, which keeps a log of the pages requested, including the IP address "
 "they came from, for 30 days."
 msgstr "Tato internetová stránka neobsahuje žádné analytické nástroje, reklamy ani soubory cookie. Je provozována na platformě Google Cloud, která po dobu 30 dnů uchovává záznamy o navštívených stránkách, včetně IP adres, ze kterých byly stránky vyvolány."
 
-#: privacy.html:68
+#: privacy.html:69
 msgid "Pages in Burmese load a font from Google Fonts."
 msgstr "Stránky v barmštině načítávají písmo ze služby Google Fonts."
 
-#: privacy.html:69
+#: privacy.html:70
 msgid "Downloads come from GitHub, which has its own privacy policy."
 msgstr "Soubory ke stažení pocházejí z GitHubu, který má vlastní zásady ochrany osobních údajů."
 
-#: privacy.html:71
+#: privacy.html:72
 msgid "More information"
 msgstr "Další informace"
 
-#: privacy.html:74
+#: privacy.html:75
 msgid "Clementine's source code, where you can check all of this"
 msgstr "Zdrojový kód Clementine, kde si to vše můžete ověřit"
 
-#: privacy.html:75
+#: privacy.html:76
 msgid "Questions: open an issue on GitHub"
 msgstr "Dotazy: vytvořte záležitost na GitHubu"

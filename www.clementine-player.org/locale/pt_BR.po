@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 14:00+0000\n"
+"POT-Creation-Date: 2026-11-30 23:50+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
 "Last-Translator: Alexandro Casanova <shorterfire@gmail.com>, 2012-2013,2015\n"
 "Language-Team: Portuguese (Brazil) (http://app.transifex.com/davidsansome/clementine/language/pt_BR/)\n"
@@ -868,48 +868,56 @@ msgstr ""
 
 #: privacy.html:23
 msgid ""
+"It also lists the last few things Clementine did before it crashed, such as "
+"closing a playlist or connecting a device. These are described in fixed "
+"words written into Clementine, which never include your files, songs or "
+"anything else of yours."
+msgstr ""
+
+#: privacy.html:24
+msgid ""
 "Reports are sent to Sentry, which stores them for us in the EU, without the "
 "IP address they were sent from, and deletes them after at most 90 days."
 msgstr ""
 
-#: privacy.html:24
+#: privacy.html:25
 msgid ""
 "They are used only to fix crashes, and only Clementine's developers can see "
 "them."
 msgstr ""
 
-#: privacy.html:26
+#: privacy.html:27
 msgid "Updates"
 msgstr ""
 
-#: privacy.html:28
+#: privacy.html:29
 msgid ""
 "On macOS, Clementine asks whether it may check for updates automatically."
 msgstr ""
 
-#: privacy.html:29
+#: privacy.html:30
 msgid ""
 "Checking downloads a list of releases from data.clementine-player.org, which"
 " sees which version of Clementine you have."
 msgstr ""
 
-#: privacy.html:30
+#: privacy.html:31
 msgid ""
 "On Windows you can download new releases from this website, and on Linux "
 "your distribution's package manager updates Clementine."
 msgstr ""
 
-#: privacy.html:32
+#: privacy.html:33
 msgid "Clementine's own services"
 msgstr ""
 
-#: privacy.html:34
+#: privacy.html:35
 msgid ""
 "Some features use services the Clementine project runs at data.clementine-"
 "player.org:"
 msgstr ""
 
-#: privacy.html:37
+#: privacy.html:38
 msgid ""
 "The artist information pane sends the name of the artist that's playing, and"
 " your language, to fetch a biography and photos. Our server looks them up "
@@ -918,7 +926,7 @@ msgid ""
 "again."
 msgstr ""
 
-#: privacy.html:38
+#: privacy.html:39
 msgid ""
 "Signing in to Box or Dropbox returns to Clementine through our server, which"
 " passes a one-time sign-in code back to Clementine on your computer. "
@@ -926,124 +934,124 @@ msgid ""
 "used again."
 msgstr ""
 
-#: privacy.html:39
+#: privacy.html:40
 msgid ""
 "The Rainy Mood background stream and the Icecast radio directory are opened "
 "through our server, which counts how many times each is used, without "
 "recording who used it."
 msgstr ""
 
-#: privacy.html:42
+#: privacy.html:43
 msgid ""
 "These services run on Google Cloud, which keeps a log of the requests made "
 "to them, including the IP address they came from, for 30 days. We use the "
 "logs only to keep the services running."
 msgstr ""
 
-#: privacy.html:44
+#: privacy.html:45
 msgid "Services you choose to use"
 msgstr ""
 
-#: privacy.html:46
+#: privacy.html:47
 msgid ""
 "Clementine sends requests straight to other services when you use the "
 "features that need them. Each sees your IP address and what Clementine asks "
 "it, and handles them under its own privacy policy:"
 msgstr ""
 
-#: privacy.html:49
+#: privacy.html:50
 msgid ""
 "Last.fm: the songs you play, if you sign in to Last.fm and turn on "
 "scrobbling, and the song that's playing, when the song information pane "
 "shows information about it."
 msgstr ""
 
-#: privacy.html:50
+#: privacy.html:51
 msgid ""
 "Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
 "album covers: the artist and album."
 msgstr ""
 
-#: privacy.html:51
+#: privacy.html:52
 msgid ""
 "LRCLIB, when the song information pane shows lyrics: the song's title, "
 "artist, album and length."
 msgstr ""
 
-#: privacy.html:52
+#: privacy.html:53
 msgid ""
 "AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
 " an audio fingerprint of the song, and the tags it finds."
 msgstr ""
 
-#: privacy.html:53
+#: privacy.html:54
 msgid ""
 "Internet radio, music and podcast services, such as SomaFM, Radio Browser, "
 "Jamendo, Magnatune, DI.fm and gpodder.net: what you browse, search for and "
 "play."
 msgstr ""
 
-#: privacy.html:54
+#: privacy.html:55
 msgid ""
 "Cloud storage and music servers you connect, such as Google Drive, Dropbox, "
 "OneDrive, Box, Seafile, Subsonic and Plex: the requests for your music "
 "there."
 msgstr ""
 
-#: privacy.html:57
+#: privacy.html:58
 msgid ""
 "The user names, passwords and sign-in tokens you give Clementine for these "
 "services are kept in Clementine's settings on your computer, and are sent "
 "only to the service they belong to."
 msgstr ""
 
-#: privacy.html:59
+#: privacy.html:60
 msgid "Your local network"
 msgstr ""
 
-#: privacy.html:61
+#: privacy.html:62
 msgid ""
 "Clementine finds AirPlay and Sonos speakers on your local network, and sends"
 " music only to the ones you choose."
 msgstr ""
 
-#: privacy.html:62
+#: privacy.html:63
 msgid ""
 "If you turn on the network remote, Clementine Remote on your phone can "
 "control it, browse your library and download songs from it."
 msgstr ""
 
-#: privacy.html:63
+#: privacy.html:64
 msgid "This all stays on your local network."
 msgstr ""
 
-#: privacy.html:65
+#: privacy.html:66
 msgid "This website"
 msgstr ""
 
-#: privacy.html:67
+#: privacy.html:68
 msgid ""
 "This website has no analytics, advertising or cookies. It runs on Google "
 "Cloud, which keeps a log of the pages requested, including the IP address "
 "they came from, for 30 days."
 msgstr ""
 
-#: privacy.html:68
+#: privacy.html:69
 msgid "Pages in Burmese load a font from Google Fonts."
 msgstr ""
 
-#: privacy.html:69
+#: privacy.html:70
 msgid "Downloads come from GitHub, which has its own privacy policy."
 msgstr ""
 
-#: privacy.html:71
+#: privacy.html:72
 msgid "More information"
 msgstr ""
 
-#: privacy.html:74
+#: privacy.html:75
 msgid "Clementine's source code, where you can check all of this"
 msgstr ""
 
-#: privacy.html:75
+#: privacy.html:76
 msgid "Questions: open an issue on GitHub"
 msgstr ""
