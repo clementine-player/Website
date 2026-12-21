@@ -26,6 +26,7 @@ import main  # noqa: E402
 # Avoid a real network call to GitHub: return a small canned release.
 CANNED_RELEASE = json.dumps({
     'tag_name': '1.4.0',
+    'html_url': 'https://github.com/clementine-player/Clementine/releases/tag/1.4.0',
     'assets': [
         {
             'browser_download_url': 'https://example.com/clementine-ubuntu.deb',
@@ -177,6 +178,10 @@ for expected in ('/thumbnails/android/v13.3/1.png', '/thumbnails/android/v13.3/2
     failures.append(('/', 'missing %r' % expected, 'present'))
 if 'clementine-1.2-3.png' in home:
   failures.append(('/', 'still shows the old app', 'replaced'))
+
+# The Changelog link goes to the release's own notes.
+if '<a href="https://github.com/clementine-player/Clementine/releases/tag/1.4.0">Changelog</a>' not in home:
+  failures.append(('/', 'Changelog not linked to the release', 'linked'))
 
 # The news is the numbered releases' notes, escaped, with their links.
 home = client.get('/').get_data(as_text=True)

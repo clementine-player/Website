@@ -721,6 +721,8 @@ def make_page(template_file, language):
     'latest_downloads':   downloads,
     'latest_screenshots': latest_screenshots,
     'latest_version':     downloads[0]['ver'] if downloads else None,
+    # The release's own page on GitHub, with its notes.
+    'release_url':        _load_release().get('html_url'),
     'news':               news,
     'language':           language,
     'languages':          languages,
