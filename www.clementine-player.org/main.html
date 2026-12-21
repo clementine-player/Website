@@ -98,7 +98,7 @@
 
   <div id="download-otherlinks">
     <a href="#news">{{ _("Announcement") }}</a> -
-    <a href="https://raw.github.com/clementine-player/Clementine/master/Changelog">{{ _("Changelog") }}</a> -
+    <a href="{{ release_url or 'https://github.com/clementine-player/Clementine/releases' }}">{{ _("Changelog") }}</a> -
     <a href="downloads">{{ _("Show all downloads") }}</a>
   </div>
 </div>
