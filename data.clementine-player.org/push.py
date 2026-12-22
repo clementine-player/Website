@@ -1,0 +1,289 @@
+# -*- coding: utf-8 -*-
+"""POST /push: passes a push from someone's Clementine on to their iPhone.
+
+Only the project may hold the key that Apple's push service (APNs) takes
+pushes to Clementine Remote with, so Clementine can't send them itself. The
+push says nothing this server can read: Clementine seals it with a key only
+the phone has. See "Waking a phone" in Clementine's docs/remote-protocol.md.
+
+This stores nothing, and never logs a phone's token. App Engine's own request
+log does have each caller's address and the time.
+"""
+
+import base64
+import binascii
+import collections
+import hashlib
+import ipaddress
+import json
+import logging
+import os
+import re
+import threading
+import time
+
+import google_crc32c
+import httpx
+from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+from flask import Blueprint, jsonify, request
+from google.cloud import kms
+
+# The app pushes go to. Fixed, so this can't push to any other.
+TOPIC = 'org.clementine-player.remote'
+
+PRODUCTION_HOST = 'https://api.push.apple.com'
+SANDBOX_HOST = 'https://api.sandbox.push.apple.com'
+
+MAX_BODY_BYTES = 2048
+MAX_NUDGE_BYTES = 256
+# Apple's tokens are 32 bytes today, and it says not to count on that.
+TOKEN_RE = re.compile(r'(?:[0-9a-f]{2}){16,256}')
+
+# Apple refuses a provider token over an hour old, and one made less than 20
+# minutes after the last.
+PROVIDER_TOKEN_SECONDS = 40 * 60
+# How long Apple keeps a push for a phone it can't reach.
+EXPIRY_SECONDS = 24 * 60 * 60
+
+# Per hour and per worker process. A home's phones share its address.
+PUSHES_PER_TOKEN = 20
+PUSHES_PER_ADDRESS = 100
+# Tokens Apple doesn't know, from one address. Clementine forgets one as soon as
+# it's told, so only someone making them up gets near this.
+GONE_PER_ADDRESS = 10
+
+# For each of connecting, sending and waiting for the answer. A push can take
+# all three twice, and signing before that, and gunicorn kills a worker that's
+# busy for 30 seconds.
+APNS_TIMEOUT_SECONDS = 3
+KMS_TIMEOUT_SECONDS = 5
+
+# httpx logs each URL it fetches, and these have the phone's token in them.
+logging.getLogger('httpx').setLevel(logging.WARNING)
+
+blueprint = Blueprint('push', __name__)
+
+
+class RateLimiter(object):
+  """Counts by key in memory, starting again each hour, so that nothing about
+  who was pushed to is stored."""
+
+  WINDOW_SECONDS = 60 * 60
+  # Past this many keys in an hour, the oldest are forgotten, so that someone
+  # sending from many addresses can neither use up the memory nor stop
+  # everyone else's pushes.
+  MAX_KEYS = 100000
+
+  def __init__(self):
+    self._lock = threading.Lock()
+    self._window = None
+    self._counts = collections.OrderedDict()
+
+  def _count(self, digest):
+    window = int(time.time() // self.WINDOW_SECONDS)
+    if window != self._window:
+      self._window = window
+      self._counts.clear()
+    return self._counts.get(digest, 0)
+
+  def reached(self, key, limit):
+    """Whether key has been counted limit times."""
+    digest = hashlib.sha256(key.encode('utf-8')).digest()
+    with self._lock:
+      return self._count(digest) >= limit
+
+  def allow(self, key, limit):
+    """Counts key, unless it has been counted limit times already."""
+    digest = hashlib.sha256(key.encode('utf-8')).digest()
+    with self._lock:
+      count = self._count(digest)
+      if count >= limit:
+        return False
+      self._counts[digest] = count + 1
+      if len(self._counts) > self.MAX_KEYS:
+        self._counts.popitem(last=False)
+      return True
+
+
+def _network(address):
+  """What to count address as: one IPv6 connection has a whole /64."""
+  try:
+    ip = ipaddress.ip_address(address)
+  except ValueError:
+    return str(address)
+  if ip.version == 4:
+    return str(ip)
+  if ip.ipv4_mapped:
+    return str(ip.ipv4_mapped)
+  return str(ipaddress.ip_network((ip, 64), strict=False))
+
+
+def _base64url(data):
+  return base64.urlsafe_b64encode(data).rstrip(b'=').decode('ascii')
+
+
+def _kms_sign(key_name, message):
+  """The ES256 signature of message, as a JWT has it, by a key in Cloud KMS."""
+  digest = hashlib.sha256(message).digest()
+  response = _kms_client().asymmetric_sign(request={
+      'name': key_name,
+      'digest': {'sha256': digest},
+      'digest_crc32c': google_crc32c.value(digest),
+  }, retry=None, timeout=KMS_TIMEOUT_SECONDS)
+  if (not response.verified_digest_crc32c
+      or response.name != key_name
+      or google_crc32c.value(response.signature) != response.signature_crc32c):
+    raise RuntimeError('Cloud KMS response was corrupted on the way')
+  # KMS answers in DER; a JWT has the two numbers side by side.
+  r, s = decode_dss_signature(response.signature)
+  return r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
+
+
+_kms = None
+
+
+def _kms_client():
+  # Made when first needed, so that a problem with it can't stop the rest of
+  # the site starting.
+  global _kms
+  if _kms is None:
+    _kms = kms.KeyManagementServiceClient()
+  return _kms
+
+
+class Apns(object):
+  """One of Apple's two push services, and the key for it."""
+
+  def __init__(self, host, key_id, kms_key):
+    self._host = host
+    self._key_id = key_id
+    self._kms_key = kms_key
+    self._lock = threading.Lock()
+    self._provider_token = None
+    self._provider_token_made = 0
+    self._http = None
+
+  def configured(self):
+    return bool(self._key_id and self._kms_key)
+
+  def _authorization(self):
+    with self._lock:
+      now = int(time.time())
+      if (self._provider_token is None
+          or now - self._provider_token_made >= PROVIDER_TOKEN_SECONDS):
+        signed = '.'.join(
+            _base64url(json.dumps(part, separators=(',', ':')).encode('utf-8'))
+            for part in ({'alg': 'ES256', 'kid': self._key_id},
+                         {'iss': os.environ.get('APNS_TEAM_ID', ''), 'iat': now}))
+        signature = _kms_sign(self._kms_key, signed.encode('ascii'))
+        self._provider_token = signed + '.' + _base64url(signature)
+        self._provider_token_made = now
+      return 'bearer ' + self._provider_token
+
+  def _client(self):
+    with self._lock:
+      if self._http is None:
+        self._http = httpx.Client(http2=True, base_url=self._host,
+                                  timeout=APNS_TIMEOUT_SECONDS)
+      return self._http
+
+  def send(self, token, nudge):
+    """Returns Apple's httpx.Response. Raises httpx.TransportError if it
+    couldn't be reached."""
+    headers = {
+        'authorization': self._authorization(),
+        'apns-topic': TOPIC,
+        'apns-push-type': 'background',
+        # The only priority Apple allows a background push.
+        'apns-priority': '5',
+        'apns-expiration': str(int(time.time()) + EXPIRY_SECONDS),
+    }
+    body = {'aps': {'content-available': 1}, 'n': nudge}
+    url = '/3/device/' + token
+    try:
+      return self._client().post(url, headers=headers, json=body)
+    except httpx.TimeoutException:
+      # Clementine tries again later. This has other requests to serve.
+      raise
+    except httpx.TransportError:
+      # Apple closes connections that have been idle for a while. If it did
+      # get the first one, the phone ignores the second.
+      return self._client().post(url, headers=headers, json=body)
+
+
+limiter = RateLimiter()
+production = Apns(PRODUCTION_HOST, os.environ.get('APNS_PRODUCTION_KEY_ID'),
+                  os.environ.get('APNS_PRODUCTION_KMS_KEY'))
+sandbox = Apns(SANDBOX_HOST, os.environ.get('APNS_SANDBOX_KEY_ID'),
+               os.environ.get('APNS_SANDBOX_KMS_KEY'))
+
+
+def _valid_nudge(nudge):
+  if not isinstance(nudge, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', nudge):
+    return False
+  try:
+    data = base64.urlsafe_b64decode(nudge + '=' * (-len(nudge) % 4))
+  except (binascii.Error, ValueError):
+    return False
+  return len(data) <= MAX_NUDGE_BYTES
+
+
+def _reason(response):
+  try:
+    return response.json().get('reason')
+  except (ValueError, AttributeError):
+    return None
+
+
+@blueprint.route('/push', methods=['POST'])
+def push():
+  """Takes {"token": hex, "sandbox": bool, "nudge": unpadded base64url}.
+
+  Answers 200 if Apple took the push, 410 if the phone can't be reached with
+  that token any more, so that Clementine forgets it, 429 if there have been
+  too many, 400 or 413 if the request is wrong, 502 if Apple couldn't take it, and
+  503 if this server has no key for it."""
+  request.max_content_length = MAX_BODY_BYTES
+  body = request.get_json(silent=True)
+  if not isinstance(body, dict):
+    return jsonify(error='bad request'), 400
+  token = body.get('token')
+  nudge = body.get('nudge')
+  use_sandbox = body.get('sandbox', False)
+  if (not isinstance(token, str) or not TOKEN_RE.fullmatch(token)
+      or not isinstance(use_sandbox, bool) or not _valid_nudge(nudge)):
+    return jsonify(error='bad request'), 400
+
+  apns = sandbox if use_sandbox else production
+  if not apns.configured():
+    return jsonify(error='not set up'), 503
+
+  # App Engine sets the header itself, over anything the sender put there.
+  address = _network(
+      request.headers.get('X-Appengine-User-Ip', request.remote_addr))
+  if (limiter.reached('gone:%s' % address, GONE_PER_ADDRESS)
+      or not limiter.allow('address:%s' % address, PUSHES_PER_ADDRESS)
+      or not limiter.allow('token:%s' % token, PUSHES_PER_TOKEN)):
+    return jsonify(error='too many'), 429
+
+  try:
+    response = apns.send(token, nudge)
+  except httpx.TransportError as e:
+    # Only the kind of error: its text could have the URL in it.
+    logging.warning("Couldn't reach APNs: %s", type(e).__name__)
+    return jsonify(error='unavailable'), 502
+  except Exception as e:
+    logging.error("Couldn't sign for APNs: %s", type(e).__name__)
+    return jsonify(error='unavailable'), 502
+
+  if response.status_code == 200:
+    return jsonify({})
+  reason = _reason(response)
+  if response.status_code == 410 or reason in ('BadDeviceToken',
+                                               'DeviceTokenNotForTopic'):
+    limiter.allow('gone:%s' % address, GONE_PER_ADDRESS)
+    return jsonify(error='gone'), 410
+  if response.status_code == 429:
+    return jsonify(error='too many'), 429
+  logging.error('APNs answered %d %s', response.status_code, reason)
+  return jsonify(error='unavailable'), 502

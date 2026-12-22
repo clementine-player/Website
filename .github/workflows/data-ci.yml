@@ -51,13 +51,13 @@ jobs:
       # things the real ones refuse when the module loads: a StringProperty
       # with indexed=False took the site down. models.py needs no credentials
       # to load, so load it with the real google-cloud-ndb too.
-      - name: Load the models with the real ndb
+      - name: Load the models and /push with the real libraries
         working-directory: data.clementine-player.org
-        run: python3 -c "import models"
+        run: python3 -c "import models, push"
       - name: Smoke test (boot the app, hit every route)
         working-directory: data.clementine-player.org
         env:
-          # Shadows google.cloud.ndb and google.cloud.tasks_v2 with
+          # Shadows google.cloud.ndb, kms and tasks_v2 with
           # in-memory fakes (see tests/fakes/google/cloud/) so this doesn't
           # need real GCP credentials or network access.
           PYTHONPATH: tests/fakes

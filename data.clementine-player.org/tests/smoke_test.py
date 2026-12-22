@@ -9,14 +9,24 @@ PYTHONPATH=tests/fakes shadows google.cloud.ndb and google.cloud.tasks_v2
 with in-memory fakes (see tests/fakes/google/cloud/) so this doesn't need
 real GCP credentials or network access.
 """
+import base64
 import datetime
+import json
 import os
 import sys
+import time
 import traceback
 import xml.etree.ElementTree as ET
 from unittest import mock
 
+import httpx
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+
 os.environ.setdefault('GOOGLE_CLOUD_PROJECT', 'fake-project')
+os.environ['APNS_TEAM_ID'] = 'TEAM'
 
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, APP_DIR)
@@ -235,6 +245,172 @@ with main.ndb_client.context():
 
 resp = client.get('/_tasks/rainymood', headers={'X-Appengine-Cron': 'true'})
 check('/_tasks/rainymood health check is gone -> 404', resp.status_code == 404)
+
+# /push, with Apple's end played by a function.
+PHONE = 'ab' * 32
+NUDGE = 'ICEiIyQl'
+
+
+def push_body(**changes):
+  return dict({'token': PHONE, 'sandbox': False, 'nudge': NUDGE}, **changes)
+
+
+def apple(answer):
+  """Has the push services answer as answer(request) does, as if just
+  deployed. Returns the requests they get."""
+  requests_seen = []
+
+  def handle(req):
+    requests_seen.append(req)
+    result = answer(req)
+    if isinstance(result, Exception):
+      raise result
+    return result
+
+  main.push.limiter = main.push.RateLimiter()
+  main.push.production = main.push.Apns(main.push.PRODUCTION_HOST, 'PRODKEY', 'kms/prod')
+  main.push.sandbox = main.push.Apns(main.push.SANDBOX_HOST, 'SANDKEY', 'kms/sand')
+  for apns in (main.push.production, main.push.sandbox):
+    apns._http = httpx.Client(base_url=apns._host,
+                              transport=httpx.MockTransport(handle))
+  return requests_seen
+
+
+def decode(part):
+  return base64.urlsafe_b64decode(part + '=' * (-len(part) % 4))
+
+
+resp = client.post('/push', json=push_body())
+check('/push before the keys are set up -> 503', resp.status_code == 503)
+
+seen = apple(lambda req: httpx.Response(200))
+resp = client.post('/push', json=push_body())
+check('/push -> 200', resp.status_code == 200)
+check('/push went to the production service',
+      str(seen[0].url) == 'https://api.push.apple.com/3/device/' + PHONE)
+check('/push is a background push to the app',
+      seen[0].headers['apns-topic'] == 'org.clementine-player.remote'
+      and seen[0].headers['apns-push-type'] == 'background'
+      and seen[0].headers['apns-priority'] == '5')
+check('/push passes the nudge on', json.loads(seen[0].content)
+      == {'aps': {'content-available': 1}, 'n': NUDGE})
+header, claims, signature = (
+    seen[0].headers['authorization'].removeprefix('bearer ').split('.'))
+check('provider token names the key and team',
+      json.loads(decode(header)) == {'alg': 'ES256', 'kid': 'PRODKEY'}
+      and json.loads(decode(claims))['iss'] == 'TEAM')
+raw = decode(signature)
+try:
+  main.push.kms.KEY.public_key().verify(
+      encode_dss_signature(int.from_bytes(raw[:32], 'big'),
+                           int.from_bytes(raw[32:], 'big')),
+      ('%s.%s' % (header, claims)).encode(), ec.ECDSA(hashes.SHA256()))
+  check('provider token is signed', len(raw) == 64)
+except InvalidSignature:
+  check('provider token is signed', False)
+
+client.post('/push', json=push_body())
+check('the provider token is used again',
+      seen[1].headers['authorization'] == seen[0].headers['authorization'])
+later = time.time() + main.push.PROVIDER_TOKEN_SECONDS
+with mock.patch.object(main.push.time, 'time', lambda: later):
+  client.post('/push', json=push_body())
+check('and replaced before Apple would refuse it',
+      seen[2].headers['authorization'] != seen[0].headers['authorization'])
+
+resp = client.post('/push', json=push_body(sandbox=True))
+check('/push for a build from Xcode goes to the sandbox',
+      resp.status_code == 200
+      and seen[3].url.host == 'api.sandbox.push.apple.com'
+      and main.push.kms.SIGNED_WITH[-1] == 'kms/sand')
+
+for label, body in (
+    ('no token', {'nudge': NUDGE}),
+    ('a token that is not hex', push_body(token='../../' * 8)),
+    ('a token with a newline', push_body(token=PHONE + '\n')),
+    ('no nudge', {'token': PHONE}),
+    ('a nudge that is not base64url', push_body(nudge='a b')),
+    ('a long nudge', push_body(nudge='A' * 400)),
+    ('a sandbox that is not a bool', push_body(sandbox='yes')),
+    ('a list', []),
+):
+  before = len(seen)
+  resp = client.post('/push', json=body)
+  check('/push with %s -> 400' % label,
+        resp.status_code == 400 and len(seen) == before)
+
+before = len(seen)
+resp = client.post('/push', json=push_body(extra='A' * 4000))
+check('/push with a long body -> 413', resp.status_code == 413 and len(seen) == before)
+
+for status, reason, expected in (
+    (410, 'Unregistered', 410),
+    (400, 'BadDeviceToken', 410),
+    (400, 'DeviceTokenNotForTopic', 410),
+    (429, 'TooManyRequests', 429),
+    (403, 'InvalidProviderToken', 502),
+    (500, 'InternalServerError', 502),
+):
+  apple(lambda req: httpx.Response(status, json={'reason': reason}))
+  resp = client.post('/push', json=push_body())
+  check('/push when Apple says %s -> %d' % (reason, expected),
+        resp.status_code == expected)
+
+answers = [httpx.RemoteProtocolError('closed'), httpx.Response(200)]
+seen = apple(lambda req: answers.pop(0))
+resp = client.post('/push', json=push_body())
+check('/push tries again on a closed connection',
+      resp.status_code == 200 and len(seen) == 2)
+seen = apple(lambda req: httpx.ReadTimeout('slow'))
+resp = client.post('/push', json=push_body())
+check('/push gives up on a slow answer', resp.status_code == 502 and len(seen) == 1)
+real = main.push.Apns(main.push.PRODUCTION_HOST, 'PRODKEY', 'kms/prod')._client()
+check('a push cannot outlast the worker',
+      main.push.KMS_TIMEOUT_SECONDS
+      + 2 * (real.timeout.connect + real.timeout.write + real.timeout.read) < 30)
+apple(lambda req: httpx.ConnectError('down'))
+resp = client.post('/push', json=push_body())
+check('/push when Apple is unreachable -> 502', resp.status_code == 502)
+
+seen = apple(lambda req: httpx.Response(200))
+codes = [client.post('/push', json=push_body()).status_code for _ in range(21)]
+check('/push to one phone is limited', codes == [200] * 20 + [429])
+check('/push to another phone is not',
+      client.post('/push', json=push_body(token='cd' * 32)).status_code == 200)
+for i in range(100):
+  client.post('/push', json=push_body(token='%064x' % i))
+check('/push from one address is limited', len(seen) == main.push.PUSHES_PER_ADDRESS - 1
+      and client.post('/push', json=push_body(token='ef' * 32)).status_code == 429)
+hour_later = time.time() + 60 * 60
+with mock.patch.object(main.push.time, 'time', lambda: hour_later):
+  check('and allowed again an hour later',
+        client.post('/push', json=push_body()).status_code == 200)
+
+
+
+def push_from(address, **changes):
+  return client.post('/push', json=push_body(**changes),
+                     headers={'X-Appengine-User-Ip': address}).status_code
+
+
+apple(lambda req: httpx.Response(200))
+for i in range(100):
+  push_from('2001:db8:0:1::%x' % i, token='%064x' % i)
+check('an IPv6 connection counts as one address',
+      push_from('2001:db8:0:1:ffff::1', token='cd' * 32) == 429
+      and push_from('2001:db8:0:2::1', token='cd' * 32) == 200)
+
+seen = apple(lambda req: httpx.Response(400, json={'reason': 'BadDeviceToken'}))
+codes = [push_from('192.0.2.1', token='%064x' % i) for i in range(11)]
+check('made up tokens are soon refused',
+      codes == [410] * 10 + [429] and len(seen) == 10
+      and push_from('192.0.2.2') == 410)
+
+apple(lambda req: httpx.Response(200))
+with mock.patch.object(main.push.RateLimiter, 'MAX_KEYS', 10):
+  codes = [push_from('192.0.2.%d' % i, token='%064x' % i) for i in range(50)]
+  check('many senders do not stop anyone else',
+        codes == [200] * 50 and len(main.push.limiter._counts) == 10)
 
 if failures:
   print('\nFAILURES: %r' % (failures,))
