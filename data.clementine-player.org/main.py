@@ -15,6 +15,7 @@ from google.cloud import ndb
 from google.cloud import tasks_v2
 
 import models
+import push
 
 GAE_PROJECT = os.environ.get('GOOGLE_CLOUD_PROJECT', 'clementine-data')
 # The clementine-data App Engine app's region -- Cloud Tasks queues must be
@@ -54,6 +55,7 @@ app = Flask(__name__, template_folder='.')
 # would start emitting literal "None" into XML attributes that used to be
 # empty.
 app.jinja_env.finalize = lambda value: '' if value is None else value
+app.register_blueprint(push.blueprint)
 
 ndb_client = ndb.Client(project=GAE_PROJECT)
 tasks_client = tasks_v2.CloudTasksClient()

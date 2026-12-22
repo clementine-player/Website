@@ -21,9 +21,9 @@ jobs:
       # real google-cloud-ndb refuses to load takes the whole site down.
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.4.2
-      - name: Load the models with the real ndb
+      - name: Load the models and /push with the real libraries
         working-directory: data.clementine-player.org
-        run: uv run --no-project --python 3.12 --with-requirements requirements.txt python3 -c "import models"
+        run: uv run --no-project --python 3.12 --with-requirements requirements.txt python3 -c "import models, push"
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3.0.0
         with:

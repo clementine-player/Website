@@ -6,6 +6,15 @@ env_variables:
   # Must match the App Engine app's actual region -- confirm with:
   #   gcloud app describe --project=clementine-data --format='value(locationId)'
   TASKS_LOCATION: "us-central"
+  # For /push, which answers 503 while they're empty. None of them is secret:
+  # each private key stays in Cloud KMS. A key is one of Apple's APNs keys, by
+  # the ID Apple gave it and the Cloud KMS key version it was imported into:
+  # projects/.../locations/.../keyRings/.../cryptoKeys/.../cryptoKeyVersions/1
+  APNS_TEAM_ID: "7B2GP77Y4A"
+  APNS_PRODUCTION_KEY_ID: ""
+  APNS_PRODUCTION_KMS_KEY: ""
+  APNS_SANDBOX_KEY_ID: ""
+  APNS_SANDBOX_KMS_KEY: ""
 
 handlers:
 - url: /favicon.ico

@@ -3,3 +3,7 @@ gunicorn==26.2.0
 requests==2.34.2
 google-cloud-ndb==2.6.0
 google-cloud-tasks==2.24.0
+google-cloud-kms==3.19.0
+google-crc32c==1.9.1
+cryptography==51.0.1
+httpx[http2]==0.29.0
