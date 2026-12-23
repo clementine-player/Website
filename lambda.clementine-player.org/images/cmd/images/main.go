@@ -18,7 +18,11 @@ import (
 	"time"
 )
 
-const deezerSearchURL = "https://api.deezer.com/search/artist"
+const (
+	deezerSearchURL = "https://api.deezer.com/search/artist"
+	// MD5 of the empty string, which Deezer also uses for missing artist photos.
+	deezerEmptyMD5 = "d41d8cd98f00b204e9800998ecf8427e"
+)
 
 type attribution struct {
 	// Source is a stable ID for the source, e.g. "deezer".
@@ -88,8 +92,9 @@ func (s *server) lookup(artist string) ([]image, error) {
 
 	a := bestMatch(artist, result.Data)
 	// Artists without a photo get a generic placeholder, identifiable by an
-	// empty image hash in the URL (.../images/artist//1000x1000-...).
-	if a.PictureXL == "" || strings.Contains(a.PictureXL, "/images/artist//") {
+	// empty image hash (.../images/artist//1000x1000-...) or the MD5 of the
+	// empty string (.../images/artist/d41d8cd98f00b204e9800998ecf8427e/...).
+	if isPlaceholderPicture(a.PictureXL) {
 		return nil, errNotFound
 	}
 	credit := []attribution{{Source: "deezer", Name: "Deezer", URL: a.Link}}
@@ -108,6 +113,12 @@ func (s *server) lookup(artist string) ([]image, error) {
 		}
 	}
 	return images, nil
+}
+
+func isPlaceholderPicture(pictureURL string) bool {
+	return pictureURL == "" ||
+		strings.Contains(pictureURL, "/images/artist//") ||
+		strings.Contains(pictureURL, "/images/artist/"+deezerEmptyMD5+"/")
 }
 
 // bestMatch picks the artist to use from Deezer's search results. Deezer

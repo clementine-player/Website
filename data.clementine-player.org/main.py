@@ -38,9 +38,10 @@ MAC_UPDATES_CACHE_KEY = 'sparkle2-mac-updates-v2'
 VERSIONS_CACHE_SECONDS = 60 * 10
 BIO_CACHE_KEY = 'bio/%s/%s'
 # Bump the version whenever the images backend's answers change (it moved
-# off Spotify, then started preferring the most popular exact-name match),
-# so stale cached responses are skipped rather than served until they expire.
-IMAGES_CACHE_KEY = 'images-v3/%s'
+# off Spotify, then preferred the most popular exact-name match, then filtered
+# Deezer's md5("") placeholder), so stale cached responses are skipped rather
+# than served until they expire.
+IMAGES_CACHE_KEY = 'images-v4/%s'
 FETCH_CACHE_SECONDS = 60 * 60 * 24 * 30
 
 LOCAL_CACHE_SECONDS = 60

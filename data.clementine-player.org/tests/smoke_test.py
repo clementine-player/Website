@@ -181,7 +181,7 @@ with mock.patch.object(main.requests, 'get') as mock_get:
   resp2 = client.get('/fetchimages?artist=%20queen%20')
   check('/fetchimages normalizes case/whitespace in cache key', mock_get.call_count == 1)
   check('/fetchimages cached response still correct', b'"url"' in resp2.data)
-  img_entity = main.Cache.get_by_id('images-v3/queen')
+  img_entity = main.Cache.get_by_id('images-v4/queen')
   check('/fetchimages stores normalized key with expires_at',
         img_entity is not None
         and isinstance(img_entity.expires_at, datetime.datetime)

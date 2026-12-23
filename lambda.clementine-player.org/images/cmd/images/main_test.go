@@ -56,10 +56,19 @@ func TestReturnsAllSizesWithAttribution(t *testing.T) {
 }
 
 func TestPlaceholderPictureIsNotFound(t *testing.T) {
-	body := `{"data":[{"name":"Some Choir","link":"https://www.deezer.com/artist/1",
-	  "picture_xl":"https://cdn/images/artist//1000x1000-000000-80-0-0.jpg"}]}`
-	if rec := serve(t, body, "Some Choir"); rec.Code != http.StatusNotFound {
-		t.Errorf("status %d, want 404", rec.Code)
+	for _, tc := range []struct {
+		name string
+		url  string
+	}{
+		{"empty hash", "https://cdn/images/artist//1000x1000-000000-80-0-0.jpg"},
+		{"md5 of empty string", "https://cdn/images/artist/d41d8cd98f00b204e9800998ecf8427e/1000x1000-000000-80-0-0.jpg"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			body := `{"data":[{"name":"Some Choir","link":"https://www.deezer.com/artist/1","picture_xl":"` + tc.url + `"}]}`
+			if rec := serve(t, body, "Some Choir"); rec.Code != http.StatusNotFound {
+				t.Errorf("status %d, want 404", rec.Code)
+			}
+		})
 	}
 }
 
