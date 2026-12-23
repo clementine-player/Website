@@ -11,10 +11,10 @@ env_variables:
   # the ID Apple gave it and the Cloud KMS key version it was imported into:
   # projects/.../locations/.../keyRings/.../cryptoKeys/.../cryptoKeyVersions/1
   APNS_TEAM_ID: "7B2GP77Y4A"
-  APNS_PRODUCTION_KEY_ID: ""
-  APNS_PRODUCTION_KMS_KEY: ""
-  APNS_SANDBOX_KEY_ID: ""
-  APNS_SANDBOX_KMS_KEY: ""
+  APNS_PRODUCTION_KEY_ID: "BV5U2BP32K"
+  APNS_PRODUCTION_KMS_KEY: "projects/clementine-data/locations/global/keyRings/apns/cryptoKeys/production/cryptoKeyVersions/1"
+  APNS_SANDBOX_KEY_ID: "2679P2KJ5N"
+  APNS_SANDBOX_KMS_KEY: "projects/clementine-data/locations/global/keyRings/apns/cryptoKeys/sandbox/cryptoKeyVersions/1"
 
 handlers:
 - url: /favicon.ico
