@@ -77,6 +77,7 @@ class Property(object):
                auto_now_add=False, auto_now=False, repeated=False, **kwargs):
     self.required = required
     self.default = default
+    self.indexed = indexed
     self.auto_now_add = auto_now_add
     self.auto_now = auto_now
     self.repeated = repeated

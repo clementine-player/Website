@@ -39,9 +39,9 @@ VERSIONS_CACHE_SECONDS = 60 * 10
 BIO_CACHE_KEY = 'bio/%s/%s'
 # Bump the version whenever the images backend's answers change (it moved
 # off Spotify, then started preferring the most popular exact-name match),
-# so stale cached responses are skipped rather than served for a day.
+# so stale cached responses are skipped rather than served until they expire.
 IMAGES_CACHE_KEY = 'images-v3/%s'
-FETCH_CACHE_SECONDS = 60 * 60 * 24
+FETCH_CACHE_SECONDS = 60 * 60 * 24 * 30
 
 LOCAL_CACHE_SECONDS = 60
 
@@ -129,7 +129,13 @@ app.jinja_env.filters['rfc2822'] = rfc2822
 
 class Cache(ndb.Model):
   value = ndb.TextProperty()
-  fetched_at = ndb.FloatProperty()
+  fetched_at = ndb.FloatProperty(indexed=False)
+  # Naive UTC expiration timestamp for Datastore's native TTL policy, so
+  # unvisited keys are automatically reaped instead of growing unboundedly.
+  # Enable once on the project with:
+  #   gcloud firestore fields ttls update expires_at \
+  #     --collection-group=Cache --enable-ttl --project=clementine-data
+  expires_at = ndb.DateTimeProperty(indexed=False)
 
 
 _local_cache = {}
@@ -147,8 +153,10 @@ def _read_cache(key):
   return {'value': entity.value, 'fetched_at': entity.fetched_at}
 
 
-def _write_cache(key, value, fetched_at):
-  Cache(id=key, value=value, fetched_at=fetched_at).put()
+def _write_cache(key, value, fetched_at, ttl_seconds):
+  expires_at = datetime.datetime.fromtimestamp(
+      fetched_at + ttl_seconds, tz=datetime.timezone.utc).replace(tzinfo=None)
+  Cache(id=key, value=value, fetched_at=fetched_at, expires_at=expires_at).put()
   _local_cache[key] = (value, fetched_at, time.time())
 
 
@@ -181,7 +189,7 @@ def _fetch_versions(platform):
       _version_to_dict(v)
       for v in models.Version.query(models.Version.platform == platform).fetch(20)
   ]
-  _write_cache(cache_key, json.dumps(versions), now)
+  _write_cache(cache_key, json.dumps(versions), now, VERSIONS_CACHE_SECONDS)
   return versions
 
 
@@ -227,7 +235,8 @@ def _fetch_mac_updates():
     return json.loads(cached['value'])
 
   updates = [_mac_update_to_dict(u) for u in _newest_per_min_macos()]
-  _write_cache(MAC_UPDATES_CACHE_KEY, json.dumps(updates), now)
+  _write_cache(MAC_UPDATES_CACHE_KEY, json.dumps(updates), now,
+               VERSIONS_CACHE_SECONDS)
   return updates
 
 
@@ -352,25 +361,27 @@ def _proxy_cached(cache_key, url, params):
     logging.warning('Fetching %s failed: %s', url, e)
     return Response('Upstream request failed', status=502)
   # Only cache successes, so a transient backend error (or a not-found) isn't
-  # served back for the next day as if it were a real answer.
+  # served back for the next month as if it were a real answer.
   if response.status_code == 200:
-    _write_cache(cache_key, response.text, now)
+    _write_cache(cache_key, response.text, now, FETCH_CACHE_SECONDS)
   return Response(response.text, status=response.status_code,
                   mimetype='application/json; charset=utf-8')
 
 
 @app.route('/fetchbio')
 def fetchbio():
-  artist = request.args.get('artist', '')
-  lang = request.args.get('lang', '')
-  return _proxy_cached(BIO_CACHE_KEY % (artist, lang), BIO_URL,
-                       {'artist': artist, 'lang': lang})
+  artist = request.args.get('artist', '').strip()
+  lang = request.args.get('lang', '').strip()
+  return _proxy_cached(
+      BIO_CACHE_KEY % (artist.casefold(), lang.casefold()), BIO_URL,
+      {'artist': artist, 'lang': lang})
 
 
 @app.route('/fetchimages')
 def fetchimages():
-  artist = request.args.get('artist', '')
-  return _proxy_cached(IMAGES_CACHE_KEY % artist, IMAGES_URL, {'artist': artist})
+  artist = request.args.get('artist', '').strip()
+  return _proxy_cached(IMAGES_CACHE_KEY % artist.casefold(), IMAGES_URL,
+                       {'artist': artist})
 
 
 @app.route('/')

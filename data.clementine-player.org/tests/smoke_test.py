@@ -158,18 +158,49 @@ with mock.patch.object(main.requests, 'get') as mock_get:
 with mock.patch.object(main.requests, 'get') as mock_get:
   mock_get.return_value.status_code = 200
   mock_get.return_value.text = '{"bio": "hello"}'
-  resp = client.get('/fetchbio?artist=X&lang=en')
+  resp = client.get('/fetchbio?artist=X&lang=EN')
   check('/fetchbio -> 200 proxied', resp.status_code == 200 and b'hello' in resp.data)
   check('/fetchbio calls the bio backend once', mock_get.call_count == 1)
-  resp2 = client.get('/fetchbio?artist=X&lang=en')
-  check('/fetchbio second request served from cache (no extra call)', mock_get.call_count == 1)
+  resp2 = client.get('/fetchbio?artist=%20x%20&lang=en')
+  check('/fetchbio normalizes case/whitespace in cache key', mock_get.call_count == 1)
   check('/fetchbio cached response still correct', b'hello' in resp2.data)
+  bio_entity = main.Cache.get_by_id('bio/x/en')
+  check('/fetchbio writes naive UTC expires_at ~30d ahead',
+        bio_entity is not None
+        and isinstance(bio_entity.expires_at, datetime.datetime)
+        and bio_entity.expires_at.tzinfo is None
+        and abs((bio_entity.expires_at - datetime.datetime.fromtimestamp(
+            bio_entity.fetched_at + 60 * 60 * 24 * 30,
+            tz=datetime.timezone.utc).replace(tzinfo=None)).total_seconds()) < 1)
 
 with mock.patch.object(main.requests, 'get') as mock_get:
   mock_get.return_value.status_code = 200
   mock_get.return_value.text = '[{"url": "u", "width": 1, "height": 1}]'
-  resp = client.get('/fetchimages?artist=X')
+  resp = client.get('/fetchimages?artist=Queen')
   check('/fetchimages -> 200 proxied', resp.status_code == 200 and b'"url"' in resp.data)
+  resp2 = client.get('/fetchimages?artist=%20queen%20')
+  check('/fetchimages normalizes case/whitespace in cache key', mock_get.call_count == 1)
+  check('/fetchimages cached response still correct', b'"url"' in resp2.data)
+  img_entity = main.Cache.get_by_id('images-v3/queen')
+  check('/fetchimages stores normalized key with expires_at',
+        img_entity is not None
+        and isinstance(img_entity.expires_at, datetime.datetime)
+        and img_entity.expires_at.tzinfo is None)
+
+  # Verify 30-day TTL: 29 days old stays cached, 31 days old re-fetches.
+  now = img_entity.fetched_at
+  main._local_cache.clear()
+  with mock.patch.object(main.time, 'time', return_value=now + 60 * 60 * 24 * 29):
+    client.get('/fetchimages?artist=queen')
+  check('/fetchimages entry still fresh after 29 days', mock_get.call_count == 1)
+  main._local_cache.clear()
+  with mock.patch.object(main.time, 'time', return_value=now + 60 * 60 * 24 * 31):
+    client.get('/fetchimages?artist=queen')
+  check('/fetchimages entry expires after 30 days', mock_get.call_count == 2)
+
+cache_props = main.Cache._properties()
+check('Cache.fetched_at is unindexed', cache_props['fetched_at'].indexed is False)
+check('Cache.expires_at is unindexed', cache_props['expires_at'].indexed is False)
 
 with mock.patch.object(main.requests, 'get') as mock_get:
   mock_get.return_value.status_code = 502
