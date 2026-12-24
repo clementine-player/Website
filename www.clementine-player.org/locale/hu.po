@@ -5,6 +5,7 @@
 # Translators:
 # 1942ffb5e9d049d89a8409ca10a60f49, 2012
 # Balázs Meskó <meskobalazs@mailbox.org>, 2015-2017
+# Balázs Meskó <meskobalazs@mailbox.org>, 2026
 # 1942ffb5e9d049d89a8409ca10a60f49, 2012
 # 1942ffb5e9d049d89a8409ca10a60f49, 2012
 # Richard Somlói <ricsipontaz@googlemail.com>, 2012
@@ -14,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:50+0000\n"
+"POT-Creation-Date: 2026-12-21 10:53+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
 "Last-Translator: Richard Somlói <ricsipontaz@googlemail.com>, 2012\n"
 "Language-Team: Hungarian (http://app.transifex.com/davidsansome/clementine/language/hu/)\n"
@@ -34,14 +35,14 @@ msgstr "Vézerelje a Clementine-t az Androidos telefonjáról"
 
 #: android-download.html:9
 msgid "Get it on Google Play"
-msgstr ""
+msgstr "Beszerzés a Google Playből"
 
 #: android-download.html:12
 msgid ""
 "Want every change as soon as it's made? <a "
 "href=\"https://play.google.com/apps/testing/org.clementine_player.remote\">Join"
 " the beta</a> for development builds."
-msgstr ""
+msgstr "Szeretne minden változást, amint elkészül? <a href=\"https://play.google.com/apps/testing/org.clementine_player.remote\">Csatlakozzon a bétához</a> a fejlesztői összeállításokhoz."
 
 #: base.html:11
 msgid "Clementine Music Player"
@@ -91,36 +92,36 @@ msgstr "Adatvédelmi nyilatkozat"
 
 #: base.html:74 code-signing.html:2 code-signing.html:7
 msgid "Windows code signing policy"
-msgstr ""
+msgstr "Windowsos kódaláírási házirend"
 
 #: code-signing.html:9
 msgid ""
 "This policy covers Clementine for Windows. The macOS build is signed with an"
 " Apple Developer ID instead."
-msgstr ""
+msgstr "Ez a házirend a windowsos Clementine-ra vonatkozik. A macOS-összeállítás az Apple Developer ID-val van aláírva."
 
 #: code-signing.html:13
 msgid "What is signed"
-msgstr ""
+msgstr "Mi van aláírva?"
 
 #: code-signing.html:15
 msgid ""
 "The Windows installer is signed, and so are the programs in it that "
 "Clementine builds: clementine.exe, clementine-tagreader.exe and the "
 "uninstaller."
-msgstr ""
+msgstr "A windowsos telepítő alá van írva, és a Clementine összeállításában lévő szereplő programok is: clementine.exe, clementine-tagreader.exe és az eltávolító."
 
 #: code-signing.html:16
 msgid ""
 "They are built from the source code in Clementine's GitHub repository by "
 "GitHub Actions, and SignPath checks that they were before signing them."
-msgstr ""
+msgstr "Forráskódból vannak összeállítva a Clementine GitHub-tárolójában, GitHub Actions használatával, és a SignPath az aláírás előtt ellenőrzi, hogy ez tényleg így történt."
 
 #: code-signing.html:17
 msgid ""
 "The installer also holds libraries and programs other projects build, such "
 "as Qt, GStreamer and Sentry's crash handler. Clementine doesn't sign those."
-msgstr ""
+msgstr "A telepítő egyéb projektek összeállításában szereplő programkönyvtárakat és programokat is tartalmaz, mint a Qt, a GStreamer és a Sentry összeomlás-kezelője. A Clementine ezeket nem írja alá. "
 
 #: code-signing.html:20 data.py:156
 msgid "Source code"
@@ -128,38 +129,38 @@ msgstr "Forráskód"
 
 #: code-signing.html:21
 msgid "Build workflow"
-msgstr ""
+msgstr "Összeállítási munkafolyamat"
 
 #: code-signing.html:24
 msgid "Team roles"
-msgstr ""
+msgstr "Csapatszerepkörök"
 
 #: code-signing.html:27
 msgid "Committers and reviewers:"
-msgstr ""
+msgstr "Véglegesítők és ellenőrzők:"
 
 #: code-signing.html:27
 msgid "members of the clementine-player organization on GitHub"
-msgstr ""
+msgstr "a clementine-player szervezet tagjai a GitHubon"
 
 #: code-signing.html:28
 msgid "Approvers:"
-msgstr ""
+msgstr "Jóváhagyók:"
 
 #: code-signing.html:31
 msgid ""
 "Every change from someone outside the team is reviewed before it is merged, "
 "and every signed release is approved by hand."
-msgstr ""
+msgstr "A csapaton kívüli minden változás ellenőrizve van a beolvasztása előtt, és minden egyes kiadás kézileg van jóváhagyva."
 
 #: code-signing.html:33
 msgid "Privacy"
-msgstr ""
+msgstr "Adatvédelem"
 
 #: code-signing.html:35
 msgid ""
 "See the privacy policy for what Clementine sends to other networked systems."
-msgstr ""
+msgstr "Tekintse meg az adatvédelmi nyilatkozatot arról, hogy a Clementine mit küld el más hálózati rendszereknek."
 
 #: data.py:10 data.py:34
 msgid "Controlling playback from the Android app"
@@ -167,27 +168,27 @@ msgstr "Lejátszás vezérlése az Android appból"
 
 #: data.py:11
 msgid "Browsing the library from the Android app"
-msgstr ""
+msgstr "A médiatár böngészése az androidos alkalmazásból"
 
 #: data.py:24
 #, python-format
 msgid "The library on %(platform)s"
-msgstr ""
+msgstr "A médiatár  %(platform)s platformon"
 
 #: data.py:25
 #, python-format
 msgid "The library on %(platform)s, in the dark theme"
-msgstr ""
+msgstr "A médiatár %(platform)s platformon, sötét témával"
 
 #: data.py:26
 #, python-format
 msgid "Internet services on %(platform)s"
-msgstr ""
+msgstr "Internetes szolgáltatások %(platform)s platformon"
 
 #: data.py:31
 msgid ""
 "Playlist tab, while listening to songs from multiples Internet services"
-msgstr "Lejátszólista fül, több Internetes szolgáltatás számait hallgatva"
+msgstr "Lejátszólista lap, több internetes szolgáltatás számait hallgatva"
 
 #: data.py:32
 msgid "Subsonic integration"
@@ -195,7 +196,7 @@ msgstr "Subsonic integráció"
 
 #: data.py:33
 msgid "Browsing playlist from the Android app"
-msgstr "Lejátszólista böngészése az Android appban"
+msgstr "Lejátszólista böngészése az androidos alkalmazásban"
 
 #: data.py:37
 msgid "Podcasts"
@@ -343,39 +344,39 @@ msgstr "Letöltés más operációs rendszerekre"
 
 #: downloads.html:57
 msgid "Debian and Ubuntu"
-msgstr ""
+msgstr "Debian és Ubuntu"
 
 #: downloads.html:59
 msgid ""
 "Add Clementine's apt repository to get new versions with the rest of your "
 "updates. It has packages for the current releases of Debian and Ubuntu, and "
 "Ubuntu-based distributions such as Linux Mint, for 64-bit PCs and ARM."
-msgstr ""
+msgstr "Adja hozzá a Clementine apt-tárolóját az új verziók a többi frissítéssel együtt történő beszerzéséhez. A Debian és az Ubuntu jelenlegi kiadásaihoz való csomagokkal rendelkezik, valamint más Ubuntu-alapú disztribúciókhoz, mint a Linux Mint; mindez 64 bites PC-kre és ARM-ra."
 
 #: downloads.html:74
 msgid "The repository is signed with this key:"
-msgstr ""
+msgstr "A tároló ezzel a kulccsal van aláírva:"
 
 #: downloads.html:77
 msgid "Fedora"
-msgstr ""
+msgstr "Fedora"
 
 #: downloads.html:79
 msgid ""
 "Add Clementine's COPR repository to get new versions with the rest of your "
 "updates. It has packages for the current releases of Fedora, for 64-bit PCs "
 "and ARM."
-msgstr ""
+msgstr "Adja hozzá a Clementine COPR-tárolóját az új verziók a többi frissítéssel együtt történő beszerzéséhez. A Fedora jelenlegi kiadásaihoz való csomagokkal rendelkezik; 64 bites PC-kre és ARM-ra."
 
 #: downloads.html:84
 msgid ""
 "If you already have Fedora's own Clementine package, which is older, replace"
 " it with this one:"
-msgstr ""
+msgstr "Ha már a Fedora saját Clementine csomagját használja, amely idősebb, akkor cserélje le ezzel:"
 
 #: downloads.html:88
 msgid "The first time, dnf asks you to trust the repository's signing key:"
-msgstr ""
+msgstr "Az első alkalommal a dnf megkérdezi, hogy megbízik-e a tároló aláírókulcsában:"
 
 #: downloads.html:93 downloads.html:118
 msgid "Other Downloads"
@@ -387,18 +388,18 @@ msgstr "Clementine távvezérlő Androidra"
 
 #: downloads.html:102
 msgid "Development builds"
-msgstr ""
+msgstr "Fejlesztői összeállítások"
 
 #: downloads.html:104
 msgid ""
 "Every change to Clementine is built for every operating system, a few times "
 "a week or more. Development builds have the newest fixes and features before"
 " a release does, and sometimes new bugs too."
-msgstr ""
+msgstr "A Clementine minden változásához készül összeállítás minden operációs rendszerre, hetente párszor. A fejlesztői összeállítások a kiadások előtt tartalmazzák a legfrissebb javításokat és funkciókat, de néha hibák is vannak bennük."
 
 #: downloads.html:108
 msgid "Development builds on GitHub"
-msgstr ""
+msgstr "Fejlesztői összeállítások a GitHubon"
 
 #: downloads.html:112
 msgid "Unofficial packages"
@@ -442,19 +443,19 @@ msgstr "Hallgasson internetes rádiót olyan adókról, mint"
 
 #: main.html:22
 msgid "Browse and play music from"
-msgstr ""
+msgstr "Tallózás és zenelejátszás innen"
 
 #: main.html:25
 msgid "Subsonic servers"
-msgstr ""
+msgstr "Subsonic kiszolgálók"
 
 #: main.html:27
 msgid "Plex Media Servers"
-msgstr ""
+msgstr "Plex médiakiszolgálók"
 
 #: main.html:29
 msgid "Search and play songs you've uploaded to"
-msgstr "Keressenen és játsszon le számokat amiket feltöltött"
+msgstr "Keressen és játssza le a feltöltött számokat"
 
 #: main.html:37
 msgid "Scrobble what you play to"
@@ -466,83 +467,83 @@ msgstr "Hozzon létre intelligens és dinamikus lejátszási listákat."
 
 #: main.html:39
 msgid "Tabbed playlists, import and export M3U, XSPF, PLS, ASX and WPL."
-msgstr ""
+msgstr "Többlapos lejátszási listák. M3U, XSPF, PLS, ASX és WPL importálása és exportálása."
 
 #: main.html:40
 msgid "CUE sheet support."
-msgstr "CUE fájlok kezelése"
+msgstr "CUE-fájlok kezelése"
 
 #: main.html:41
 msgid "Play audio CDs."
-msgstr "Audio CD-k lejátszása."
+msgstr "Zenei CD-k lejátszása."
 
 #: main.html:42
 msgid "Equalizer and moodbar."
-msgstr ""
+msgstr "Hangszínszabályzó és hangulatsáv."
 
 #: main.html:43
 msgid "Visualisations from"
-msgstr "Megjelenítésekhez"
+msgstr "Megjelenítések innen:"
 
 #: main.html:44
 msgid "Lyrics from your own files and"
-msgstr ""
+msgstr "Dalszövegek saját fájlokból és innen:"
 
 #: main.html:44
 msgid "shown in time with the song where they're timed."
-msgstr ""
+msgstr "a számmal egyidejűleg megjelenítve, ha időzítve van."
 
 #: main.html:45
 msgid "Artist biographies and photos."
-msgstr ""
+msgstr "Előadók életrajzai és fényképek."
 
 #: main.html:46
 msgid ""
 "Transcode music into MP3, Ogg Vorbis, Ogg Opus, Ogg Speex, FLAC, AAC, WMA or"
 " WAV."
-msgstr ""
+msgstr "Zene átkódolása MP3, Ogg Vorbis, Ogg Opus, Ogg Speex, FLAC, AAC, WMA vagy WAV fájlokba."
 
 #: main.html:47
 msgid "Edit tags and organise your music."
-msgstr ""
+msgstr "Címkék szerkesztése és a zenéje rendszerezése."
 
 #: main.html:48
 msgid "Fetch missing tags from MusicBrainz."
-msgstr "Hiányzó számcímkék kiegészítése MusicBrainz segítségével"
+msgstr "Hiányzó számcímkék lekérése a MusicBrainz segítségével."
 
 #: main.html:49
 msgid "Discover, download and sync podcasts with"
-msgstr ""
+msgstr "Podcastok felfedezése, letöltése és szinkronizálása a következővel:"
 
 #: main.html:50
 msgid ""
 "Download missing album cover art from Last.fm, MusicBrainz and Discogs."
-msgstr ""
+msgstr "Hiányzó albumborítók letöltése a Last.fm, a MusicBrainz és a Discogs webhelyről."
 
 #: main.html:51
 msgid "Cross-platform - works on Windows, macOS and Linux."
-msgstr ""
+msgstr "Keresztplatformos – Windows, macOS és Linux alatt is működik."
 
 #: main.html:52
 msgid "Light and dark themes, or follow your system's."
-msgstr ""
+msgstr "Világos és sötét témák, vagy a rendszer követése."
 
 #: main.html:53
 msgid ""
 "Native desktop notifications and media controls on Linux, macOS and Windows."
-msgstr ""
+msgstr "Natív asztali értesítések és médiavezérlők Linuxon, macOS-en és Windowson."
 
 #: main.html:54
 msgid "Remote control using"
-msgstr ""
+msgstr "Távvezérlés"
 
 #: main.html:54
 msgid "an Android device"
-msgstr ""
+msgstr "androidos eszközzel"
 
 #: main.html:54
 msgid "an iPhone or iPad"
-msgstr ""
+msgstr "iPhone-nal vagy iPad-del"
 
 #: main.html:54
 msgid "a Wii Remote"
@@ -556,7 +557,7 @@ msgstr "MPRIS-en keresztül vagy parancssor segítségével."
 msgid ""
 "With Clementine Remote, browse your library and internet services, download "
 "songs, and play Clementine's music on your phone."
-msgstr ""
+msgstr "A Clementine távirányítóval böngészheti a médiatárát és az internetes szolgáltatásait, letölthet számogat és lejátszhatja a Clementine zenéit a telefonján."
 
 #: main.html:56
 msgid "Copy music to your"
@@ -564,11 +565,11 @@ msgstr "Másolja fel a zenéit"
 
 #: main.html:56
 msgid "iPod, MTP or mass-storage USB player."
-msgstr ""
+msgstr "iPodra, MTP-re vagy hordozható USB-s lejátszóra."
 
 #: main.html:57
 msgid "Queue manager."
-msgstr "Sorkezelő"
+msgstr "Sorkezelő."
 
 #: main.html:63
 msgid "is a modern music player and library organizer"
@@ -580,17 +581,17 @@ msgstr "A Clementine egy multiplatformos zenelejátszó."
 
 #: main.html:68
 msgid "It is inspired by"
-msgstr "Alapjait adja az"
+msgstr "Alapja az"
 
 #: main.html:69
 msgid ""
 "focusing on a fast and easy-to-use interface for searching and playing your "
 "music."
-msgstr "előtérbe helyezve a gyors és könnyen használható felületet a zenéi rendszerezésére és lejátszására."
+msgstr "célja, hogy gyors és könnyen használható felületet nyújtson a zenéi rendszerezéséhez és lejátszásához."
 
 #: main.html:81 main.html:94
 msgid "Download the latest version now"
-msgstr "Töltse le a legfrissebb változatot"
+msgstr "Töltse le a legfrissebb verziót"
 
 #: main.html:89
 msgid "Download Clementine"
@@ -598,7 +599,7 @@ msgstr "Clementine letöltése"
 
 #: main.html:95
 msgid "for Windows, Mac OS X and Linux"
-msgstr "Windowsra, Mac OS X-re és Linuxra"
+msgstr "Windowsra, macOS-re és Linuxra"
 
 #: main.html:100
 msgid "Announcement"
@@ -622,7 +623,7 @@ msgstr "Hírek"
 
 #: main.html:152
 msgid "All releases and development builds"
-msgstr ""
+msgstr "Összes kiadás és fejlesztői összeállítás"
 
 #: participate.html:7
 msgid "Need help?"
@@ -636,11 +637,11 @@ msgstr "Fórum"
 msgid ""
 "Clementine uses GitHub Discussions for questions, help and general "
 "discussion."
-msgstr ""
+msgstr "A Clementine a GitHub megbeszéléseit használja a kérdésekhez, a segítségnyújtáshoz és az általános megvitatáshoz."
 
 #: participate.html:14
 msgid "Support and discussion group"
-msgstr "Támogatási és vitacsoport."
+msgstr "Támogatási és vitacsoport"
 
 #: participate.html:19
 msgid "Collaborate"
@@ -712,7 +713,7 @@ msgstr "Távvezérlő alkalmazás Androidra"
 msgid ""
 "Clementine Remote is hosted on <a href=\"https://github.com/clementine-"
 "player/Android-Remote\">another GitHub repository</a>."
-msgstr "A Clementine távvezérlő egy <a href=\"https://github.com/clementine-player/Android-Remote\">másik Github tárolóban</a> található."
+msgstr "A Clementine távvezérlő egy <a href=\"https://github.com/clementine-player/Android-Remote\">másik GitHub-tárolóban</a> található."
 
 #: participate.html:57
 msgid ""
@@ -730,21 +731,21 @@ msgstr "A felületet <a href=\"https://explore.transifex.com/davidsansome/clemen
 
 #: participate.html:60
 msgid "Remote application for iOS"
-msgstr ""
+msgstr "Távvezérlő alkalmazás iOS-re"
 
 #: participate.html:62
 msgid ""
 "Clementine Remote for iPhone and iPad is hosted on <a "
 "href=\"https://github.com/clementine-player/iOS-Remote\">another GitHub "
 "repository</a>."
-msgstr ""
+msgstr "Az iPhone-hoz és iPad-hez való Clementine távvezérlő egy <a href=\"https://github.com/clementine-player/iOS-Remote\">másik GitHub-tárolóban</a> található."
 
 #: participate.html:63
 msgid ""
 "You can report issues and propose patches on <a "
 "href=\"https://github.com/clementine-player/iOS-Remote/issues\">its bug "
 "tracker</a>."
-msgstr ""
+msgstr "Hibabejelentéseket, és foltjavaslatokat a <a href=\"https://github.com/clementine-player/iOS-Remote/issues\">hibakövetőjében</a> tehet."
 
 #: participate.html:68
 msgid "Social Networking"
@@ -790,11 +791,11 @@ msgstr "és tudassa velünk:"
 #: participate.html:85
 msgid ""
 "<a href=\"https://www.msf.org/\">M&eacute;decins Sans Fronti&egrave;res</a>"
-msgstr ""
+msgstr "<a href=\"https://www.msf.org/\">M&eacute;decins Sans Fronti&egrave;res</a>"
 
 #: participate.html:86
 msgid "<a href=\"https://www.actionagainsthunger.org/\">Action Against Hunger</a>"
-msgstr ""
+msgstr "<a href=\"https://www.actionagainsthunger.org/\">Action Against Hunger</a>"
 
 #: participate.html:87
 msgid "<a href=\"https://www.eff.org/\">Electronic Frontier Foundation</a>"
@@ -804,54 +805,54 @@ msgstr "<a href=\"https://www.eff.org/\">Electronic Frontier Foundation</a>"
 msgid ""
 "Clementine is a music player that runs on your computer. It has no accounts,"
 " analytics, advertising or tracking."
-msgstr ""
+msgstr "A Clementine a számítógépen futó zenelejátszó. Nincsenek fiókok, analitika, hírdetések vagy követés."
 
 #: privacy.html:11
 msgid ""
 "It connects to other computers only for the features you use, and this page "
 "lists what it sends, and to whom."
-msgstr ""
+msgstr "Más számítógépekkel csak a használt funkciók során kapcsolódik, és ez az oldal felsorolja, hogy mit és kinek küld el."
 
 #: privacy.html:12
 #, python-format
 msgid ""
 "Clementine Remote, the app for controlling Clementine from your phone, has "
 "its own privacy policies for %(android)s and %(ios)s."
-msgstr ""
+msgstr "A Clementine távirányító, amely a Clementine-t a telefonjáról távvezérli, saját adatvédelmi házirenddel rendelkezik %(android)s és %(ios)s esetén."
 
 #: privacy.html:14
 msgid "Crash reports"
-msgstr ""
+msgstr "Összeomlás-jelentések"
 
 #: privacy.html:16
 msgid ""
 "The macOS and Windows builds, and the Debian, Ubuntu and Fedora packages, "
 "published by the Clementine project can send a report to Clementine's "
 "developers when Clementine crashes, so they can fix the problem."
-msgstr ""
+msgstr "A Clementine projekt által közzétett macOS-es és windowsos összeállítások, valamint Debian-, Ubuntu- és Fedora-csomagok jelentést tudnak küldeni a fejlesztőknek, ha a Clementine összeomlik, így javíthatják a hibákat."
 
 #: privacy.html:17
 msgid "Packages made by Linux distributions themselves never send reports."
-msgstr ""
+msgstr "A Linux-disztribúciók által készített csomagok sosem küldenek jelentéseket."
 
 #: privacy.html:18
 msgid ""
 "The next time Clementine starts after a crash, it asks whether to send the "
 "report. Nothing is sent unless you agree, and you're asked again each time."
-msgstr ""
+msgstr "A Clementine összeomlását követő következő indításkor rákérdez, hogy elküldje-e a jelentést. Semmi sem lesz elküldve, hacsak nem egyezik bele, és minden egyes alkalommal újra megkérdezi."
 
 #: privacy.html:19
 msgid ""
 "You can turn the question off in Preferences, under Behavior; turning it off"
 " deletes reports that haven't been sent."
-msgstr ""
+msgstr "A kérdést kikapcsolhatja a Beállításokban, a Viselkedés alatt; a kikapcsolás törli a még el nem küldött jelentéseket."
 
 #: privacy.html:21
 msgid ""
 "A report says what Clementine was doing when it crashed: the code it was "
 "running and part of the memory it was using, the version of Clementine, and "
 "the version of the operating system and the type of processor."
-msgstr ""
+msgstr "A jelentés megmondja, hogy a Clementine mit csinált, amikor összeomlott: a futtatott kódot, és a használt memóriarészletet, a Clementine verzióját, az operációs rendszere verzióját és a processzor típusát."
 
 #: privacy.html:22
 msgid ""
@@ -877,16 +878,16 @@ msgstr ""
 msgid ""
 "They are used only to fix crashes, and only Clementine's developers can see "
 "them."
-msgstr ""
+msgstr "Ezek csak az összeomlások javítására lesznek használva, és csak a Clementine fejlesztői láthatják."
 
 #: privacy.html:27
 msgid "Updates"
-msgstr ""
+msgstr "Frissítések"
 
 #: privacy.html:29
 msgid ""
 "On macOS, Clementine asks whether it may check for updates automatically."
-msgstr ""
+msgstr "macOS-en a Clementine rákérdez, hogy kereshet-e automatikusan frissítéseket."
 
 #: privacy.html:30
 msgid ""
