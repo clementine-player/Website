@@ -21,11 +21,13 @@ import os
 import re
 import threading
 import time
+from typing import TypeGuard
 
 import google_crc32c
 import httpx
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 from flask import Blueprint, jsonify, request
+from flask.typing import ResponseReturnValue
 from google.cloud import kms
 
 # The app pushes go to. Fixed, so this can't push to any other.
@@ -64,7 +66,7 @@ logging.getLogger('httpx').setLevel(logging.WARNING)
 blueprint = Blueprint('push', __name__)
 
 
-class RateLimiter(object):
+class RateLimiter:
   """Counts by key in memory, starting again each hour, so that nothing about
   who was pushed to is stored."""
 
@@ -74,25 +76,25 @@ class RateLimiter(object):
   # everyone else's pushes.
   MAX_KEYS = 100000
 
-  def __init__(self):
+  def __init__(self) -> None:
     self._lock = threading.Lock()
-    self._window = None
-    self._counts = collections.OrderedDict()
+    self._window: int | None = None
+    self._counts: collections.OrderedDict[bytes, int] = collections.OrderedDict()
 
-  def _count(self, digest):
+  def _count(self, digest: bytes) -> int:
     window = int(time.time() // self.WINDOW_SECONDS)
     if window != self._window:
       self._window = window
       self._counts.clear()
     return self._counts.get(digest, 0)
 
-  def reached(self, key, limit):
+  def reached(self, key: str, limit: int) -> bool:
     """Whether key has been counted limit times."""
     digest = hashlib.sha256(key.encode('utf-8')).digest()
     with self._lock:
       return self._count(digest) >= limit
 
-  def allow(self, key, limit):
+  def allow(self, key: str, limit: int) -> bool:
     """Counts key, unless it has been counted limit times already."""
     digest = hashlib.sha256(key.encode('utf-8')).digest()
     with self._lock:
@@ -105,12 +107,12 @@ class RateLimiter(object):
       return True
 
 
-def _network(address):
+def _network(address: str) -> str:
   """What to count address as: one IPv6 connection has a whole /64."""
   try:
     ip = ipaddress.ip_address(address)
   except ValueError:
-    return str(address)
+    return address
   if ip.version == 4:
     return str(ip)
   if ip.ipv4_mapped:
@@ -118,11 +120,11 @@ def _network(address):
   return str(ipaddress.ip_network((ip, 64), strict=False))
 
 
-def _base64url(data):
+def _base64url(data: bytes) -> str:
   return base64.urlsafe_b64encode(data).rstrip(b'=').decode('ascii')
 
 
-def _kms_sign(key_name, message):
+def _kms_sign(key_name: str, message: bytes) -> bytes:
   """The ES256 signature of message, as a JWT has it, by a key in Cloud KMS."""
   digest = hashlib.sha256(message).digest()
   response = _kms_client().asymmetric_sign(request={
@@ -139,10 +141,10 @@ def _kms_sign(key_name, message):
   return r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
 
 
-_kms = None
+_kms: kms.KeyManagementServiceClient | None = None
 
 
-def _kms_client():
+def _kms_client() -> kms.KeyManagementServiceClient:
   # Made when first needed, so that a problem with it can't stop the rest of
   # the site starting.
   global _kms
@@ -151,22 +153,22 @@ def _kms_client():
   return _kms
 
 
-class Apns(object):
+class Apns:
   """One of Apple's two push services, and the key for it."""
 
-  def __init__(self, host, key_id, kms_key):
+  def __init__(self, host: str, key_id: str, kms_key: str) -> None:
     self._host = host
     self._key_id = key_id
     self._kms_key = kms_key
     self._lock = threading.Lock()
-    self._provider_token = None
+    self._provider_token: str | None = None
     self._provider_token_made = 0
-    self._http = None
+    self._http: httpx.Client | None = None
 
-  def configured(self):
+  def configured(self) -> bool:
     return bool(self._key_id and self._kms_key)
 
-  def _authorization(self):
+  def _authorization(self) -> str:
     with self._lock:
       now = int(time.time())
       if (self._provider_token is None
@@ -180,14 +182,14 @@ class Apns(object):
         self._provider_token_made = now
       return 'bearer ' + self._provider_token
 
-  def _client(self):
+  def _client(self) -> httpx.Client:
     with self._lock:
       if self._http is None:
         self._http = httpx.Client(http2=True, base_url=self._host,
                                   timeout=APNS_TIMEOUT_SECONDS)
       return self._http
 
-  def send(self, token, nudge):
+  def send(self, token: str, nudge: str) -> httpx.Response:
     """Returns Apple's httpx.Response. Raises httpx.TransportError if it
     couldn't be reached."""
     headers = {
@@ -212,13 +214,13 @@ class Apns(object):
 
 
 limiter = RateLimiter()
-production = Apns(PRODUCTION_HOST, os.environ.get('APNS_PRODUCTION_KEY_ID'),
-                  os.environ.get('APNS_PRODUCTION_KMS_KEY'))
-sandbox = Apns(SANDBOX_HOST, os.environ.get('APNS_SANDBOX_KEY_ID'),
-               os.environ.get('APNS_SANDBOX_KMS_KEY'))
+production = Apns(PRODUCTION_HOST, os.environ.get('APNS_PRODUCTION_KEY_ID', ''),
+                  os.environ.get('APNS_PRODUCTION_KMS_KEY', ''))
+sandbox = Apns(SANDBOX_HOST, os.environ.get('APNS_SANDBOX_KEY_ID', ''),
+               os.environ.get('APNS_SANDBOX_KMS_KEY', ''))
 
 
-def _valid_nudge(nudge):
+def _valid_nudge(nudge: object) -> TypeGuard[str]:
   if not isinstance(nudge, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', nudge):
     return False
   try:
@@ -228,7 +230,7 @@ def _valid_nudge(nudge):
   return len(data) <= MAX_NUDGE_BYTES
 
 
-def _reason(response):
+def _reason(response: httpx.Response) -> object:
   try:
     return response.json().get('reason')
   except (ValueError, AttributeError):
@@ -236,7 +238,7 @@ def _reason(response):
 
 
 @blueprint.route('/push', methods=['POST'])
-def push():
+def push() -> ResponseReturnValue:
   """Takes {"token": hex, "sandbox": bool, "nudge": unpadded base64url}.
 
   Answers 200 if Apple took the push, 410 if the phone can't be reached with
@@ -260,7 +262,7 @@ def push():
 
   # App Engine sets the header itself, over anything the sender put there.
   address = _network(
-      request.headers.get('X-Appengine-User-Ip', request.remote_addr))
+      request.headers.get('X-Appengine-User-Ip') or request.remote_addr or '')
   if (limiter.reached('gone:%s' % address, GONE_PER_ADDRESS)
       or not limiter.allow('address:%s' % address, PUSHES_PER_ADDRESS)
       or not limiter.allow('token:%s' % token, PUSHES_PER_TOKEN)):
