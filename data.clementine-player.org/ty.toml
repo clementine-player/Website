@@ -1,0 +1,14 @@
+# ty checks these files with every rule on. The rest of the site isn't
+# annotated. As CI does, once requirements.txt is installed in .venv:
+#   uvx ty@0.0.84 check
+[environment]
+python-version = "3.12"
+
+[src]
+include = ["push.py"]
+
+[rules]
+all = "error"
+
+[terminal]
+error-on-warning = true

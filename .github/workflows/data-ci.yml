@@ -54,6 +54,13 @@ jobs:
       - name: Load the models and /push with the real libraries
         working-directory: data.clementine-player.org
         run: python3 -c "import models, push"
+      # What's checked is in ty.toml. ty passes over a function that isn't
+      # annotated, so ruff makes sure that each one is.
+      - name: Check types
+        working-directory: data.clementine-player.org
+        run: |
+          uvx ruff@0.16.9 check --isolated --select ANN --output-format github push.py
+          uvx ty@0.0.84 check --python "$(which python3)" --output-format github
       - name: Smoke test (boot the app, hit every route)
         working-directory: data.clementine-player.org
         env:
