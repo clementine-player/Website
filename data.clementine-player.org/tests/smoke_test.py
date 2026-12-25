@@ -14,9 +14,11 @@ import datetime
 import json
 import os
 import sys
+import threading
 import time
 import traceback
 import xml.etree.ElementTree as ET
+from concurrent import futures
 from unittest import mock
 
 import httpx
@@ -271,7 +273,7 @@ def apple(answer):
   main.push.production = main.push.Apns(main.push.PRODUCTION_HOST, 'PRODKEY', 'kms/prod')
   main.push.sandbox = main.push.Apns(main.push.SANDBOX_HOST, 'SANDKEY', 'kms/sand')
   for apns in (main.push.production, main.push.sandbox):
-    apns._http = httpx.Client(base_url=apns._host,
+    apns._http = httpx.Client(base_url=apns._http.base_url,
                               transport=httpx.MockTransport(handle))
   return requests_seen
 
@@ -317,6 +319,42 @@ with mock.patch.object(main.push.time, 'time', lambda: later):
   client.post('/push', json=push_body())
 check('and replaced before Apple would refuse it',
       seen[2].headers['authorization'] != seen[0].headers['authorization'])
+
+
+
+def tokens_asked_for_together(count):
+  """What count threads get if they all want a token while one is signed."""
+  apns = main.push.Apns(main.push.PRODUCTION_HOST, 'PRODKEY', 'kms/prod')
+  signing, signed = threading.Event(), threading.Event()
+  waiting = threading.Semaphore(0)
+
+  class WatchedFuture(futures.Future):
+    def result(self, timeout=None):
+      waiting.release()
+      return super().result(timeout)
+
+  def sign(*args):
+    signing.set()
+    assert signed.wait(10)
+    return b'signature'
+
+  with (mock.patch('singleflight.Future', WatchedFuture),
+        mock.patch.object(main.push, '_kms_sign', side_effect=sign) as kms_sign,
+        futures.ThreadPoolExecutor(count) as pool):
+    try:
+      first = pool.submit(apns._authorization)
+      assert signing.wait(10)
+      others = [pool.submit(apns._authorization) for _ in range(count - 1)]
+      for _ in others:
+        assert waiting.acquire(timeout=10)
+    finally:
+      signed.set()
+  return {f.result() for f in (first, *others)}, kms_sign.call_count
+
+
+tokens, times_signed = tokens_asked_for_together(4)
+check('requests that need a provider token together share one',
+      len(tokens) == 1 and times_signed == 1)
 
 resp = client.post('/push', json=push_body(sandbox=True))
 check('/push for a build from Xcode goes to the sandbox',
@@ -364,7 +402,7 @@ check('/push tries again on a closed connection',
 seen = apple(lambda req: httpx.ReadTimeout('slow'))
 resp = client.post('/push', json=push_body())
 check('/push gives up on a slow answer', resp.status_code == 502 and len(seen) == 1)
-real = main.push.Apns(main.push.PRODUCTION_HOST, 'PRODKEY', 'kms/prod')._client()
+real = main.push.Apns(main.push.PRODUCTION_HOST, 'PRODKEY', 'kms/prod')._http
 check('a push cannot outlast the worker',
       main.push.KMS_TIMEOUT_SECONDS
       + 2 * (real.timeout.connect + real.timeout.write + real.timeout.read) < 30)

@@ -30,6 +30,8 @@ from flask import Blueprint, jsonify, request
 from flask.typing import ResponseReturnValue
 from google.cloud import kms
 
+from singleflight import SingleFlight
+
 # The app pushes go to. Fixed, so this can't push to any other.
 TOPIC = 'org.clementine-player.remote'
 
@@ -77,14 +79,16 @@ class RateLimiter:
   MAX_KEYS = 100000
 
   def __init__(self) -> None:
+    # Guards the counts. See Apns._signing for when there are threads to share
+    # them.
     self._lock = threading.Lock()
-    self._window: int | None = None
+    self._hour = 0
     self._counts: collections.OrderedDict[bytes, int] = collections.OrderedDict()
 
   def _count(self, digest: bytes) -> int:
-    window = int(time.time() // self.WINDOW_SECONDS)
-    if window != self._window:
-      self._window = window
+    hour = int(time.time() // self.WINDOW_SECONDS)
+    if hour != self._hour:
+      self._hour = hour
       self._counts.clear()
     return self._counts.get(digest, 0)
 
@@ -157,37 +161,39 @@ class Apns:
   """One of Apple's two push services, and the key for it."""
 
   def __init__(self, host: str, key_id: str, kms_key: str) -> None:
-    self._host = host
     self._key_id = key_id
     self._kms_key = kms_key
-    self._lock = threading.Lock()
-    self._provider_token: str | None = None
-    self._provider_token_made = 0
-    self._http: httpx.Client | None = None
+    # So that requests that find the token expired together share a new one:
+    # Apple refuses tokens that are renewed too often. gunicorn runs each worker
+    # with one thread (see app.yaml), so there's only ever one request today.
+    # This is for if --threads is added there. Workers are separate processes,
+    # each with its own token.
+    self._signing = SingleFlight[str]()
+    # Only used by _current_token().
+    self._token = ''
+    self._token_made = 0
+    # Connects when it's first used. Threads can share it as it is.
+    self._http = httpx.Client(http2=True, base_url=host,
+                              timeout=APNS_TIMEOUT_SECONDS)
 
   def configured(self) -> bool:
     return bool(self._key_id and self._kms_key)
 
   def _authorization(self) -> str:
-    with self._lock:
-      now = int(time.time())
-      if (self._provider_token is None
-          or now - self._provider_token_made >= PROVIDER_TOKEN_SECONDS):
-        signed = '.'.join(
-            _base64url(json.dumps(part, separators=(',', ':')).encode('utf-8'))
-            for part in ({'alg': 'ES256', 'kid': self._key_id},
-                         {'iss': os.environ.get('APNS_TEAM_ID', ''), 'iat': now}))
-        signature = _kms_sign(self._kms_key, signed.encode('ascii'))
-        self._provider_token = signed + '.' + _base64url(signature)
-        self._provider_token_made = now
-      return 'bearer ' + self._provider_token
+    return 'bearer ' + self._signing.do(self._current_token)
 
-  def _client(self) -> httpx.Client:
-    with self._lock:
-      if self._http is None:
-        self._http = httpx.Client(http2=True, base_url=self._host,
-                                  timeout=APNS_TIMEOUT_SECONDS)
-      return self._http
+  def _current_token(self) -> str:
+    """What tells Apple a push is from the project. Call it through _signing."""
+    now = int(time.time())
+    if not self._token or now - self._token_made >= PROVIDER_TOKEN_SECONDS:
+      signed = '.'.join(
+          _base64url(json.dumps(part, separators=(',', ':')).encode('utf-8'))
+          for part in ({'alg': 'ES256', 'kid': self._key_id},
+                       {'iss': os.environ.get('APNS_TEAM_ID', ''), 'iat': now}))
+      signature = _kms_sign(self._kms_key, signed.encode('ascii'))
+      self._token = signed + '.' + _base64url(signature)
+      self._token_made = now
+    return self._token
 
   def send(self, token: str, nudge: str) -> httpx.Response:
     """Returns Apple's httpx.Response. Raises httpx.TransportError if it
@@ -203,14 +209,14 @@ class Apns:
     body = {'aps': {'content-available': 1}, 'n': nudge}
     url = '/3/device/' + token
     try:
-      return self._client().post(url, headers=headers, json=body)
+      return self._http.post(url, headers=headers, json=body)
     except httpx.TimeoutException:
       # Clementine tries again later. This has other requests to serve.
       raise
     except httpx.TransportError:
       # Apple closes connections that have been idle for a while. If it did
       # get the first one, the phone ignores the second.
-      return self._client().post(url, headers=headers, json=body)
+      return self._http.post(url, headers=headers, json=body)
 
 
 limiter = RateLimiter()

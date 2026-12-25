@@ -59,8 +59,11 @@ jobs:
       - name: Check types
         working-directory: data.clementine-player.org
         run: |
-          uvx ruff@0.16.9 check --isolated --select ANN --output-format github push.py
+          uvx ruff@0.16.9 check --isolated --select ANN --output-format github push.py singleflight.py
           uvx ty@0.0.84 check --python "$(which python3)" --output-format github
+      - name: Unit tests
+        working-directory: data.clementine-player.org
+        run: uv run --no-project --python 3.12 python -m unittest tests/test_*.py
       - name: Smoke test (boot the app, hit every route)
         working-directory: data.clementine-player.org
         env:

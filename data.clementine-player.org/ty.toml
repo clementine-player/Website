@@ -5,7 +5,7 @@
 python-version = "3.12"
 
 [src]
-include = ["push.py"]
+include = ["push.py", "singleflight.py"]
 
 [rules]
 all = "error"
