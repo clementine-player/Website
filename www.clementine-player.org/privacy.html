@@ -38,6 +38,7 @@
   <li>{{ _("The artist information pane sends the name of the artist that's playing, and your language, to fetch a biography and photos. Our server looks them up with Google and Spotify on your behalf, so those services see only the artist's name, and keeps the answers for a while so it doesn't have to ask again.") }}</li>
   <li>{{ _("Signing in to Box or Dropbox returns to Clementine through our server, which passes a one-time sign-in code back to Clementine on your computer. Clementine then signs in with the service directly, and the code can't be used again.") }}</li>
   <li>{{ _("The Rainy Mood background stream and the Icecast radio directory are opened through our server, which counts how many times each is used, without recording who used it.") }}</li>
+  <li>{{ _("If you pair an iPhone with Clementine and change what the phone keeps, Clementine asks our server to wake the phone, and it passes that on to Apple. It gets the address Apple gave the phone for this, and a message only the phone can read, and keeps neither. Android phones are woken without our server, through the push service the phone uses, such as Google's.") }}</li>
 </ul>
 
 <p>{{ _("These services run on Google Cloud, which keeps a log of the requests made to them, including the IP address they came from, for 30 days. We use the logs only to keep the services running.") }}</p>
@@ -61,7 +62,7 @@
 
 <p>{{ _("Clementine finds AirPlay and Sonos speakers on your local network, and sends music only to the ones you choose.") }}
 {{ _("If you turn on the network remote, Clementine Remote on your phone can control it, browse your library and download songs from it.") }}
-{{ _("This all stays on your local network.") }}</p>
+{{ _("This all stays on your local network, apart from waking a paired phone, as described above.") }}</p>
 
 <h2>{{ _("This website") }}</h2>
 
