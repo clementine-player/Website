@@ -448,7 +448,7 @@ check('/push to another phone is not',
       client.post('/push', json=push_body(token='cd' * 32)).status_code == 200)
 for i in range(100):
   client.post('/push', json=push_body(token='%064x' % i))
-check('/push from one address is limited', len(seen) == main.push.PUSHES_PER_ADDRESS - 1
+check('/push from one address is limited', len(seen) == main.push.PUSHES_PER_ADDRESS
       and client.post('/push', json=push_body(token='ef' * 32)).status_code == 429)
 hour_later = time.time() + 60 * 60
 with mock.patch.object(main.push.time, 'time', lambda: hour_later):

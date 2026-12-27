@@ -269,7 +269,10 @@ def push() -> ResponseReturnValue:
   # App Engine sets the header itself, over anything the sender put there.
   address = _network(
       request.headers.get('X-Appengine-User-Ip') or request.remote_addr or '')
+  # The token is checked before the address is counted, so that a phone pushed
+  # to too often doesn't use up what others at its address have.
   if (limiter.reached('gone:%s' % address, GONE_PER_ADDRESS)
+      or limiter.reached('token:%s' % token, PUSHES_PER_TOKEN)
       or not limiter.allow('address:%s' % address, PUSHES_PER_ADDRESS)
       or not limiter.allow('token:%s' % token, PUSHES_PER_TOKEN)):
     return jsonify(error='too many'), 429
