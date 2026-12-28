@@ -21,7 +21,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v7.0.1
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v3.0.0
+        uses: google-github-actions/auth@v3.1.0
         with:
           project_id: clementine-web
           workload_identity_provider: projects/460637942860/locations/global/workloadIdentityPools/github-actions/providers/website-repo
