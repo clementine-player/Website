@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:53+0000\n"
+"POT-Creation-Date: 2026-12-26 16:33+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
 "Last-Translator: fri, 2013-2015,2017,2026\n"
 "Language-Team: Czech (http://app.transifex.com/davidsansome/clementine/language/cs/)\n"
@@ -934,117 +934,128 @@ msgid ""
 "recording who used it."
 msgstr "Proud „Rainy Mood“ a adresář Icecast rádia se otevírají přes náš server, který počítá, kolikrát byl každý z nich použit, aniž by zaznamenával, kdo jej použil."
 
-#: privacy.html:43
+#: privacy.html:41
+msgid ""
+"If you pair an iPhone with Clementine and change what the phone keeps, "
+"Clementine asks our server to wake the phone, and it passes that on to "
+"Apple. It gets the address Apple gave the phone for this, and a message only"
+" the phone can read, and keeps neither. Android phones are woken without our"
+" server, through the push service the phone uses, such as Google's."
+msgstr ""
+
+#: privacy.html:44
 msgid ""
 "These services run on Google Cloud, which keeps a log of the requests made "
 "to them, including the IP address they came from, for 30 days. We use the "
 "logs only to keep the services running."
 msgstr "Tyto služby běží na platformě Google Cloud, která po dobu 30 dnů uchovává záznamy o požadavcích směřovaných na tyto služby, včetně IP adres, ze kterých pocházejí. Tyto záznamy používáme výhradně k zajištění nepřetržitého chodu služeb."
 
-#: privacy.html:45
+#: privacy.html:46
 msgid "Services you choose to use"
 msgstr "Služby, které se rozhodnete využívat"
 
-#: privacy.html:47
+#: privacy.html:48
 msgid ""
 "Clementine sends requests straight to other services when you use the "
 "features that need them. Each sees your IP address and what Clementine asks "
 "it, and handles them under its own privacy policy:"
 msgstr "Aplikace Clementine odesílá požadavky přímo jiným službám, když používáte funkce, které to vyžadují. Každá z těchto služeb vidí vaši IP adresu a obsah požadavků, které jí Clementine zasílá, a zpracovává je v souladu se svými vlastními zásadami ochrany osobních údajů:"
 
-#: privacy.html:50
+#: privacy.html:51
 msgid ""
 "Last.fm: the songs you play, if you sign in to Last.fm and turn on "
 "scrobbling, and the song that's playing, when the song information pane "
 "shows information about it."
 msgstr "Last.fm: skladby, které přehráváte, pokud se přihlásíte k Last.fm a zapnete funkci odesílání dat, a skladba, která právě hraje, pokud o ní panel s informacemi o skladbě zobrazuje údaje."
 
-#: privacy.html:51
+#: privacy.html:52
 msgid ""
 "Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
 "album covers: the artist and album."
 msgstr "Last.fm, MusicBrainz, Cover Art Archive a Discogs – při hledání obalů alb: umělec a název alba."
 
-#: privacy.html:52
+#: privacy.html:53
 msgid ""
 "LRCLIB, when the song information pane shows lyrics: the song's title, "
 "artist, album and length."
 msgstr "LRCLIB, když se v panelu s informacemi o skladbě zobrazují texty: název skladby, umělec, album a délka."
 
-#: privacy.html:53
+#: privacy.html:54
 msgid ""
 "AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
 " an audio fingerprint of the song, and the tags it finds."
 msgstr "AcoustID a MusicBrainz – když požádáte Clementine o doplnění značek skladby: zvukový otisk skladby a značky, které najde."
 
-#: privacy.html:54
+#: privacy.html:55
 msgid ""
 "Internet radio, music and podcast services, such as SomaFM, Radio Browser, "
 "Jamendo, Magnatune, DI.fm and gpodder.net: what you browse, search for and "
 "play."
 msgstr "Internetové rádio, hudební a pořadové služby, jako jsou SomaFM, Radio Browser, Jamendo, Magnatune, DI.fm a gpodder.net: co procházíte, hledáte a přehráváte."
 
-#: privacy.html:55
+#: privacy.html:56
 msgid ""
 "Cloud storage and music servers you connect, such as Google Drive, Dropbox, "
 "OneDrive, Box, Seafile, Subsonic and Plex: the requests for your music "
 "there."
 msgstr "Serverová úložiště a hudební servery, ke kterým se připojujete, jako jsou Google Drive, Dropbox, OneDrive, Box, Seafile, Subsonic a Plex: žádosti o vaši hudbu uloženou na těchto serverech."
 
-#: privacy.html:58
+#: privacy.html:59
 msgid ""
 "The user names, passwords and sign-in tokens you give Clementine for these "
 "services are kept in Clementine's settings on your computer, and are sent "
 "only to the service they belong to."
 msgstr "Uživatelská jména, hesla a přihlašovací známky, které poskytnete aplikaci Clementine pro tyto služby, jsou uloženy v nastaveních aplikace Clementine na vašem počítači a jsou odesílány pouze do služby, ke které patří."
 
-#: privacy.html:60
+#: privacy.html:61
 msgid "Your local network"
 msgstr "Vaše místní síť"
 
-#: privacy.html:62
+#: privacy.html:63
 msgid ""
 "Clementine finds AirPlay and Sonos speakers on your local network, and sends"
 " music only to the ones you choose."
 msgstr "Aplikace Clementine vyhledá reproduktory AirPlay a Sonos ve vaší místní síti a přehrává hudbu pouze na těch, které si vyberete."
 
-#: privacy.html:63
+#: privacy.html:64
 msgid ""
 "If you turn on the network remote, Clementine Remote on your phone can "
 "control it, browse your library and download songs from it."
 msgstr "Pokud zapnete síťový dálkový ovladač, aplikace Clementine Remote ve vašem telefonu jej bude moci ovládat, procházet vaši knihovnu a stahovat z ní skladby."
 
-#: privacy.html:64
-msgid "This all stays on your local network."
-msgstr "Všechno to zůstává ve vaší místní síti."
+#: privacy.html:65
+msgid ""
+"This all stays on your local network, apart from waking a paired phone, as "
+"described above."
+msgstr ""
 
-#: privacy.html:66
+#: privacy.html:67
 msgid "This website"
 msgstr "Tato internetová stránka"
 
-#: privacy.html:68
+#: privacy.html:69
 msgid ""
 "This website has no analytics, advertising or cookies. It runs on Google "
 "Cloud, which keeps a log of the pages requested, including the IP address "
 "they came from, for 30 days."
 msgstr "Tato internetová stránka neobsahuje žádné analytické nástroje, reklamy ani soubory cookie. Je provozována na platformě Google Cloud, která po dobu 30 dnů uchovává záznamy o navštívených stránkách, včetně IP adres, ze kterých byly stránky vyvolány."
 
-#: privacy.html:69
+#: privacy.html:70
 msgid "Pages in Burmese load a font from Google Fonts."
 msgstr "Stránky v barmštině načítávají písmo ze služby Google Fonts."
 
-#: privacy.html:70
+#: privacy.html:71
 msgid "Downloads come from GitHub, which has its own privacy policy."
 msgstr "Soubory ke stažení pocházejí z GitHubu, který má vlastní zásady ochrany osobních údajů."
 
-#: privacy.html:72
+#: privacy.html:73
 msgid "More information"
 msgstr "Další informace"
 
-#: privacy.html:75
+#: privacy.html:76
 msgid "Clementine's source code, where you can check all of this"
 msgstr "Zdrojový kód Clementine, kde si to vše můžete ověřit"
 
-#: privacy.html:76
+#: privacy.html:77
 msgid "Questions: open an issue on GitHub"
 msgstr "Dotazy: vytvořte záležitost na GitHubu"

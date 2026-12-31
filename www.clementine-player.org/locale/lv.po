@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:53+0000\n"
+"POT-Creation-Date: 2026-12-26 16:33+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
 "Last-Translator: Uģis <ugga@inbox.lv>, 2013-2014,2016\n"
 "Language-Team: Latvian (http://app.transifex.com/davidsansome/clementine/language/lv/)\n"
@@ -25,26 +25,26 @@ msgstr ""
 
 #: android-download.html:4
 msgid "Clementine Remote"
-msgstr "Clementine vadība"
+msgstr "Clementine Remote"
 
 #: android-download.html:5
 msgid "Control Clementine remotely from your Android phone"
-msgstr "Vadīt Clementine attālināti no Android tālruņa"
+msgstr "Vadiet Clementine attālināti no Android tālruņa"
 
 #: android-download.html:9
 msgid "Get it on Google Play"
-msgstr ""
+msgstr "Lejupielādēt no Google Play"
 
 #: android-download.html:12
 msgid ""
 "Want every change as soon as it's made? <a "
 "href=\"https://play.google.com/apps/testing/org.clementine_player.remote\">Join"
 " the beta</a> for development builds."
-msgstr ""
+msgstr "Vēlaties katru izmaiņu, tiklīdz tā ir gatava? <a href=\"https://play.google.com/apps/testing/org.clementine_player.remote\">Pievienojieties beta programmai</a>, lai saņemtu izstrādes būvējumus."
 
 #: base.html:11
 msgid "Clementine Music Player"
-msgstr "Clementine Mūzikas Atskaņotājs"
+msgstr "Clementine mūzikas atskaņotājs"
 
 #: base.html:34
 msgid "About"
@@ -56,11 +56,11 @@ msgstr "Lejupielādes"
 
 #: base.html:36 main.html:112 screenshots.html:2
 msgid "Screenshots"
-msgstr "Ekrānuzņēmumi"
+msgstr "Ekrānattēli"
 
 #: base.html:37 participate.html:2
 msgid "Participate"
-msgstr "Piedalīties"
+msgstr "Piedalieties"
 
 #: base.html:41
 msgid "A cross-platform music player inspired by Amarok 1.4"
@@ -70,11 +70,11 @@ msgstr "Starpplatformu mūzikas atskaņotājs, ko iedvesmojis Amarok 1.4"
 msgid ""
 "Clementine is Free Software under the GPL v3. This site is licensed under "
 "CC-BY-SA."
-msgstr "Clementine ir Bezmaksas Programma zem GPL v3 licenses. Šī lapa ir licensēta zem CC-BY-SA."
+msgstr "Clementine ir brīvā programmatūra ar GPL v3 licenci. Šī vietne ir licencēta ar CC-BY-SA."
 
 #: base.html:67
 msgid "Development by"
-msgstr "Izstrādāja"
+msgstr "Izstrādā"
 
 #: base.html:68 main.html:19 main.html:26 main.html:34
 msgid "and"
@@ -82,44 +82,44 @@ msgstr "un"
 
 #: base.html:70
 msgid "Website by"
-msgstr "Mājaslapa no"
+msgstr "Vietni veidoja"
 
 #: base.html:73 code-signing.html:38 privacy.html:3 privacy.html:8
 msgid "Privacy Policy"
-msgstr "Privātuma Politika"
+msgstr "Privātuma politika"
 
 #: base.html:74 code-signing.html:2 code-signing.html:7
 msgid "Windows code signing policy"
-msgstr ""
+msgstr "Windows koda parakstīšanas politika"
 
 #: code-signing.html:9
 msgid ""
 "This policy covers Clementine for Windows. The macOS build is signed with an"
 " Apple Developer ID instead."
-msgstr ""
+msgstr "Šī politika attiecas uz Clementine sistēmai Windows. macOS būvējums ir parakstīts ar Apple Developer ID."
 
 #: code-signing.html:13
 msgid "What is signed"
-msgstr ""
+msgstr "Kas tiek parakstīts"
 
 #: code-signing.html:15
 msgid ""
 "The Windows installer is signed, and so are the programs in it that "
 "Clementine builds: clementine.exe, clementine-tagreader.exe and the "
 "uninstaller."
-msgstr ""
+msgstr "Parakstīts tiek Windows instalators un tajā esošās programmas, ko būvē Clementine: clementine.exe, clementine-tagreader.exe un atinstalētājs."
 
 #: code-signing.html:16
 msgid ""
 "They are built from the source code in Clementine's GitHub repository by "
 "GitHub Actions, and SignPath checks that they were before signing them."
-msgstr ""
+msgstr "Tās no Clementine GitHub repozitorijā esošā pirmkoda būvē GitHub Actions, un pirms parakstīšanas to pārbauda SignPath."
 
 #: code-signing.html:17
 msgid ""
 "The installer also holds libraries and programs other projects build, such "
 "as Qt, GStreamer and Sentry's crash handler. Clementine doesn't sign those."
-msgstr ""
+msgstr "Instalatorā ir arī citu projektu būvētas bibliotēkas un programmas, piemēram, Qt, GStreamer un Sentry avāriju apstrādātājs. Tās Clementine neparaksta."
 
 #: code-signing.html:20 data.py:156
 msgid "Source code"
@@ -127,90 +127,90 @@ msgstr "Pirmkods"
 
 #: code-signing.html:21
 msgid "Build workflow"
-msgstr ""
+msgstr "Būvēšanas darbplūsma"
 
 #: code-signing.html:24
 msgid "Team roles"
-msgstr ""
+msgstr "Komandas lomas"
 
 #: code-signing.html:27
 msgid "Committers and reviewers:"
-msgstr ""
+msgstr "Kodu iesniedz un pārskata:"
 
 #: code-signing.html:27
 msgid "members of the clementine-player organization on GitHub"
-msgstr ""
+msgstr "GitHub organizācijas clementine-player dalībnieki"
 
 #: code-signing.html:28
 msgid "Approvers:"
-msgstr ""
+msgstr "Apstiprina:"
 
 #: code-signing.html:31
 msgid ""
 "Every change from someone outside the team is reviewed before it is merged, "
 "and every signed release is approved by hand."
-msgstr ""
+msgstr "Katra izmaiņa, ko iesniedz kāds ārpus komandas, pirms sapludināšanas tiek pārskatīta, un katrs parakstītais laidiens tiek apstiprināts pašrocīgi."
 
 #: code-signing.html:33
 msgid "Privacy"
-msgstr ""
+msgstr "Privātums"
 
 #: code-signing.html:35
 msgid ""
 "See the privacy policy for what Clementine sends to other networked systems."
-msgstr ""
+msgstr "Ko Clementine sūta citām tīkla sistēmām, skatiet privātuma politikā."
 
 #: data.py:10 data.py:34
 msgid "Controlling playback from the Android app"
-msgstr "Vadīt atskaņošanu no Android aplikācijas"
+msgstr "Atskaņošanas vadīšana no Android lietotnes"
 
 #: data.py:11
 msgid "Browsing the library from the Android app"
-msgstr ""
+msgstr "Bibliotēkas pārlūkošana Android lietotnē"
 
 #: data.py:24
 #, python-format
 msgid "The library on %(platform)s"
-msgstr ""
+msgstr "Bibliotēka sistēmā %(platform)s"
 
 #: data.py:25
 #, python-format
 msgid "The library on %(platform)s, in the dark theme"
-msgstr ""
+msgstr "Bibliotēka sistēmā %(platform)s ar tumšo motīvu"
 
 #: data.py:26
 #, python-format
 msgid "Internet services on %(platform)s"
-msgstr ""
+msgstr "Interneta pakalpojumi sistēmā %(platform)s"
 
 #: data.py:31
 msgid ""
 "Playlist tab, while listening to songs from multiples Internet services"
-msgstr "Atskaņošanas saraksta cilne, klausoties dziesmas vairākos interneta pakalpojumos"
+msgstr "Atskaņošanas saraksta cilne, klausoties dziesmas no vairākiem interneta pakalpojumiem"
 
 #: data.py:32
 msgid "Subsonic integration"
-msgstr "Zemskaņas integrācija"
+msgstr "Subsonic integrācija"
 
 #: data.py:33
 msgid "Browsing playlist from the Android app"
-msgstr "Pārlūkot atskaņošanas sarakstu no Android aplikācijas"
+msgstr "Atskaņošanas saraksta pārlūkošana Android lietotnē"
 
 #: data.py:37
 msgid "Podcasts"
-msgstr "Podraides"
+msgstr "Raidieraksti"
 
 #: data.py:38
 msgid "Google Drive"
-msgstr "Google Disks"
+msgstr "Google disks"
 
 #: data.py:39
 msgid "New global search interface"
-msgstr "Jauna globālās meklēšanas saskarne"
+msgstr "Jaunā globālās meklēšanas saskarne"
 
 #: data.py:40
 msgid "Moodbars"
-msgstr ""
+msgstr "Noskaņu joslas"
 
 #: data.py:43
 msgid "Transcoding settings"
@@ -218,11 +218,11 @@ msgstr "Pārkodēšanas iestatījumi"
 
 #: data.py:44
 msgid "Global search finding albums on Spotify"
-msgstr "Globālajā meklēšanā atrastie Spotify albumi"
+msgstr "Globālā meklēšana, kas atrod albumus pakalpojumā Spotify"
 
 #: data.py:45
 msgid "Global search options"
-msgstr "Globālās meklēšanas iespējas"
+msgstr "Globālās meklēšanas opcijas"
 
 #: data.py:46
 msgid "Grooveshark integration"
@@ -230,27 +230,27 @@ msgstr "Grooveshark integrācija"
 
 #: data.py:49
 msgid "Lyrics and track slider tooltip"
-msgstr "Dziesmu teksti un dziesmas progresa-josla"
+msgstr "Dziesmas vārdi un celiņa slīdņa paskaidre"
 
 #: data.py:50
 msgid "MusicBrainz fixing untagged files"
-msgstr "MusicBrainz papildina failu informāciju"
+msgstr "MusicBrainz aizpilda datnes bez birkām"
 
 #: data.py:51
 msgid "New tag editor with autocompletion"
-msgstr "Jauns birku labotājs ar autopabeigšanu"
+msgstr "Jaunais birku redaktors ar automātisko pabeigšanu"
 
 #: data.py:52
 msgid "Track slider tooltip on Mac OS X"
-msgstr ""
+msgstr "Celiņa slīdņa paskaidre sistēmā Mac OS X"
 
 #: data.py:55
 msgid "Artist photos and biographies"
-msgstr "Mākslinieku foto un biogrāfija"
+msgstr "Izpildītāju fotoattēli un biogrāfijas"
 
 #: data.py:56
 msgid "Lyrics"
-msgstr "Dziesmu teksti"
+msgstr "Dziesmas vārdi"
 
 #: data.py:57
 msgid "Icecast radio stations"
@@ -258,39 +258,39 @@ msgstr "Icecast radiostacijas"
 
 #: data.py:58
 msgid "Smart playlists and kittens"
-msgstr "Gudrās dziesmu listes un kaķēni"
+msgstr "Gudrie atskaņošanas saraksti un kaķēni"
 
 #: data.py:61
 msgid "The queue manager on Windows 7"
-msgstr "Rindas menedžeris iekš Windows 7"
+msgstr "Rindas pārvaldnieks sistēmā Windows 7"
 
 #: data.py:62
 msgid "Copying music to an iPod in Ubuntu"
-msgstr "Mūzikas kopēšana uz iPod iekš Ubuntu"
+msgstr "Mūzikas kopēšana uz iPod sistēmā Ubuntu"
 
 #: data.py:63
 msgid "Clementine 0.5 on Ubu...ALL GLORY TO THE HYPNOTOAD"
-msgstr ""
+msgstr "Clementine 0.5 sistēmā Ubu...LAI SLAVA HYPNOTOAD"
 
 #: data.py:64
 msgid "Clementine 0.5 on Mac OS X"
-msgstr "Clementine 0.5 iekš Mac OS X"
+msgstr "Clementine 0.5 sistēmā Mac OS X"
 
 #: data.py:67
 msgid "Clementine 0.4 on Ubuntu"
-msgstr "Clementine 0.4 iekš Ubuntu"
+msgstr "Clementine 0.4 sistēmā Ubuntu"
 
 #: data.py:68
 msgid "Clementine 0.4 on Windows 7"
-msgstr "Clementine 0.4 priekš Windows 7"
+msgstr "Clementine 0.4 sistēmā Windows 7"
 
 #: data.py:69
 msgid "Clementine 0.4 visualisations with projectM"
-msgstr ""
+msgstr "Clementine 0.4 vizualizācijas ar projectM"
 
 #: data.py:70
 msgid "Clementine 0.4 on Mac OS X"
-msgstr "Clementine 0.4 iekš Mac OS X"
+msgstr "Clementine 0.4 sistēmā Mac OS X"
 
 #: data.py:73
 msgid "Last.fm tag radio"
@@ -298,19 +298,19 @@ msgstr "Last.fm birku radio"
 
 #: data.py:74
 msgid "Searching the library"
-msgstr "Meklēt bibliotēkā"
+msgstr "Meklēšana bibliotēkā"
 
 #: data.py:75 data.py:81
 msgid "The tag editor on Windows"
-msgstr "Birku rediģētājs iekš Windows"
+msgstr "Birku redaktors sistēmā Windows"
 
 #: data.py:76
 msgid "The cover manager on Mac OS X"
-msgstr "Vāku pārvaldnieks priekš Mac OS X"
+msgstr "Vāku pārvaldnieks sistēmā Mac OS X"
 
 #: data.py:79
 msgid "Playback on Linux"
-msgstr "Atskaņošana priekš Linux"
+msgstr "Atskaņošana sistēmā Linux"
 
 #: data.py:80
 msgid "Last.fm support"
@@ -318,19 +318,19 @@ msgstr "Last.fm atbalsts"
 
 #: data.py:82
 msgid "Growl notifications on Mac OS X"
-msgstr "Growl paziņojumi iekš Mac OS X"
+msgstr "Growl paziņojumi sistēmā Mac OS X"
 
 #: data.py:191
 msgid "Source"
-msgstr "Kods"
+msgstr "Pirmkods"
 
 #: downloads.html:7
 msgid "Latest downloads"
-msgstr "Pēdējās lejupielādes"
+msgstr "Jaunākās lejupielādes"
 
 #: downloads.html:11
 msgid "Get the latest stable version of Clementine for your operating system."
-msgstr "Iegūt jaunāko stabilo Clementine versiju jūsu operētājsistēmai"
+msgstr "Lejupielādējiet jaunāko stabilo Clementine versiju savai operētājsistēmai."
 
 #: downloads.html:14 screenshots.html:27 screenshots.html:47
 msgid "Version"
@@ -342,39 +342,39 @@ msgstr "Lejupielādes citām operētājsistēmām"
 
 #: downloads.html:57
 msgid "Debian and Ubuntu"
-msgstr ""
+msgstr "Debian un Ubuntu"
 
 #: downloads.html:59
 msgid ""
 "Add Clementine's apt repository to get new versions with the rest of your "
 "updates. It has packages for the current releases of Debian and Ubuntu, and "
 "Ubuntu-based distributions such as Linux Mint, for 64-bit PCs and ARM."
-msgstr ""
+msgstr "Pievienojiet Clementine apt repozitoriju, lai jaunās versijas saņemtu kopā ar pārējiem atjauninājumiem. Tajā ir pakotnes pašreizējiem Debian un Ubuntu laidieniem un uz Ubuntu balstītiem distributīviem, piemēram, Linux Mint, 64 bitu datoriem un ARM."
 
 #: downloads.html:74
 msgid "The repository is signed with this key:"
-msgstr ""
+msgstr "Repozitorijs ir parakstīts ar šo atslēgu:"
 
 #: downloads.html:77
 msgid "Fedora"
-msgstr ""
+msgstr "Fedora"
 
 #: downloads.html:79
 msgid ""
 "Add Clementine's COPR repository to get new versions with the rest of your "
 "updates. It has packages for the current releases of Fedora, for 64-bit PCs "
 "and ARM."
-msgstr ""
+msgstr "Pievienojiet Clementine COPR repozitoriju, lai jaunās versijas saņemtu kopā ar pārējiem atjauninājumiem. Tajā ir pakotnes pašreizējiem Fedora laidieniem, 64 bitu datoriem un ARM."
 
 #: downloads.html:84
 msgid ""
 "If you already have Fedora's own Clementine package, which is older, replace"
 " it with this one:"
-msgstr ""
+msgstr "Ja jums jau ir pašas Fedora Clementine pakotne, kas ir vecāka, aizstājiet to ar šo:"
 
 #: downloads.html:88
 msgid "The first time, dnf asks you to trust the repository's signing key:"
-msgstr ""
+msgstr "Pirmajā reizē dnf jautās, vai uzticaties repozitorija parakstīšanas atslēgai:"
 
 #: downloads.html:93 downloads.html:118
 msgid "Other Downloads"
@@ -382,32 +382,32 @@ msgstr "Citas lejupielādes"
 
 #: downloads.html:95 screenshots.html:33
 msgid "Clementine Remote for Android"
-msgstr "Clementine vadība priekš Android"
+msgstr "Clementine Remote sistēmai Android"
 
 #: downloads.html:102
 msgid "Development builds"
-msgstr ""
+msgstr "Izstrādes būvējumi"
 
 #: downloads.html:104
 msgid ""
 "Every change to Clementine is built for every operating system, a few times "
 "a week or more. Development builds have the newest fixes and features before"
 " a release does, and sometimes new bugs too."
-msgstr ""
+msgstr "Katra Clementine izmaiņa tiek būvēta visām operētājsistēmām, dažas reizes nedēļā vai biežāk. Izstrādes būvējumos jaunākie labojumi un iespējas ir pieejamas pirms laidiena, bet dažkārt arī jaunas kļūdas."
 
 #: downloads.html:108
 msgid "Development builds on GitHub"
-msgstr ""
+msgstr "Izstrādes būvējumi vietnē GitHub"
 
 #: downloads.html:112
 msgid "Unofficial packages"
-msgstr "Neoficiālās pakas"
+msgstr "Neoficiālās pakotnes"
 
 #: downloads.html:114
 msgid ""
 "If you don't see your distribution listed above then someone else might have"
 " created an unofficial package for you."
-msgstr ""
+msgstr "Ja sarakstā neredzat savu distributīvu, iespējams, kāds cits tam ir izveidojis neoficiālu pakotni."
 
 #: downloads.html:122
 msgid "Compiling from source"
@@ -415,25 +415,25 @@ msgstr "Kompilēšana no pirmkoda"
 
 #: downloads.html:124
 msgid "Compiling Clementine from source is easy on Linux."
-msgstr "Clementine pirmkodu ir viegli kompilēt Linux vidē."
+msgstr "Sistēmā Linux Clementine ir viegli kompilēt no pirmkoda."
 
 #: downloads.html:125
 msgid ""
 "Download the source code package from the list above, and in a terminal "
 "window:"
-msgstr ""
+msgstr "Lejupielādējiet pirmkoda pakotni no saraksta augstāk un termināļa logā izpildiet:"
 
 #: downloads.html:134
 msgid "Full instructions and list of dependencies"
-msgstr ""
+msgstr "Pilna instrukcija un atkarību saraksts"
 
 #: main.html:5
 msgid "About &amp; Features"
-msgstr ""
+msgstr "Par Clementine un iespējas"
 
 #: main.html:9
 msgid "Search and play your local music library."
-msgstr "Meklē un atskaņo savu lokālo mūzikas kolekciju."
+msgstr "Meklējiet un atskaņojiet savu lokālo mūzikas bibliotēku."
 
 #: main.html:10
 msgid "Listen to internet radio from"
@@ -441,129 +441,129 @@ msgstr "Klausieties interneta radio no"
 
 #: main.html:22
 msgid "Browse and play music from"
-msgstr ""
+msgstr "Pārlūkojiet un atskaņojiet mūziku no"
 
 #: main.html:25
 msgid "Subsonic servers"
-msgstr ""
+msgstr "Subsonic serveriem"
 
 #: main.html:27
 msgid "Plex Media Servers"
-msgstr ""
+msgstr "Plex Media Server"
 
 #: main.html:29
 msgid "Search and play songs you've uploaded to"
-msgstr "Meklēt un atskaņot dziesmas, kuras esat augšupielādējis"
+msgstr "Meklējiet un atskaņojiet savas augšupielādētās dziesmas pakalpojumos"
 
 #: main.html:37
 msgid "Scrobble what you play to"
-msgstr ""
+msgstr "Nosūtiet savus atskaņojumus uz"
 
 #: main.html:38
 msgid "Create smart playlists and dynamic playlists."
-msgstr "Izveidot gudros un dinamiskos atskaņošanas sarakstus."
+msgstr "Veidojiet gudros un dinamiskos atskaņošanas sarakstus."
 
 #: main.html:39
 msgid "Tabbed playlists, import and export M3U, XSPF, PLS, ASX and WPL."
-msgstr ""
+msgstr "Atskaņošanas saraksti cilnēs, M3U, XSPF, PLS, ASX un WPL importēšana un eksportēšana."
 
 #: main.html:40
 msgid "CUE sheet support."
-msgstr ""
+msgstr "CUE datņu atbalsts."
 
 #: main.html:41
 msgid "Play audio CDs."
-msgstr "Atskaņo audio CD."
+msgstr "Atskaņojiet audio CD."
 
 #: main.html:42
 msgid "Equalizer and moodbar."
-msgstr ""
+msgstr "Ekvalaizers un noskaņu josla."
 
 #: main.html:43
 msgid "Visualisations from"
-msgstr "Vizualizācija no"
+msgstr "Vizualizācijas no"
 
 #: main.html:44
 msgid "Lyrics from your own files and"
-msgstr ""
+msgstr "Dziesmas vārdi no jūsu datnēm un"
 
 #: main.html:44
 msgid "shown in time with the song where they're timed."
-msgstr ""
+msgstr "rādīti vienlaikus ar dziesmu, ja tiem ir laika atzīmes."
 
 #: main.html:45
 msgid "Artist biographies and photos."
-msgstr ""
+msgstr "Izpildītāju biogrāfijas un fotoattēli."
 
 #: main.html:46
 msgid ""
 "Transcode music into MP3, Ogg Vorbis, Ogg Opus, Ogg Speex, FLAC, AAC, WMA or"
 " WAV."
-msgstr ""
+msgstr "Pārkodējiet mūziku uz MP3, Ogg Vorbis, Ogg Opus, Ogg Speex, FLAC, AAC, WMA vai WAV."
 
 #: main.html:47
 msgid "Edit tags and organise your music."
-msgstr ""
+msgstr "Rediģējiet birkas un kārtojiet savu mūziku."
 
 #: main.html:48
 msgid "Fetch missing tags from MusicBrainz."
-msgstr ""
+msgstr "Ielādējiet trūkstošās birkas no MusicBrainz."
 
 #: main.html:49
 msgid "Discover, download and sync podcasts with"
-msgstr ""
+msgstr "Atklājiet, lejupielādējiet un sinhronizējiet raidierakstus ar"
 
 #: main.html:50
 msgid ""
 "Download missing album cover art from Last.fm, MusicBrainz and Discogs."
-msgstr ""
+msgstr "Lejupielādējiet trūkstošos albumu vākus no Last.fm, MusicBrainz un Discogs."
 
 #: main.html:51
 msgid "Cross-platform - works on Windows, macOS and Linux."
-msgstr ""
+msgstr "Darbojas dažādās platformās — Windows, macOS un Linux."
 
 #: main.html:52
 msgid "Light and dark themes, or follow your system's."
-msgstr ""
+msgstr "Gaišs un tumšs motīvs vai tāds, kā sistēmā."
 
 #: main.html:53
 msgid ""
 "Native desktop notifications and media controls on Linux, macOS and Windows."
-msgstr ""
+msgstr "Sistēmas darbvirsmas paziņojumi un multivides vadība sistēmās Linux, macOS un Windows."
 
 #: main.html:54
 msgid "Remote control using"
-msgstr ""
+msgstr "Tālvadība ar"
 
 #: main.html:54
 msgid "an Android device"
-msgstr ""
+msgstr "Android ierīci"
 
 #: main.html:54
 msgid "an iPhone or iPad"
-msgstr ""
+msgstr "iPhone vai iPad"
 
 #: main.html:54
 msgid "a Wii Remote"
-msgstr "Wii vadība"
+msgstr "Wii tālvadības pulti"
 
 #: main.html:54
 msgid "MPRIS or the command-line."
-msgstr "MPRIS iekš komandloga."
+msgstr "MPRIS vai komandrindu."
 
 #: main.html:55
 msgid ""
 "With Clementine Remote, browse your library and internet services, download "
 "songs, and play Clementine's music on your phone."
-msgstr ""
+msgstr "Ar Clementine Remote tālrunī var pārlūkot bibliotēku un interneta pakalpojumus, lejupielādēt dziesmas un atskaņot Clementine mūziku."
 
 #: main.html:56
 msgid "Copy music to your"
-msgstr "Kopēt mūziku savā "
+msgstr "Kopējiet mūziku uz savu"
 
 #: main.html:56
 msgid "iPod, MTP or mass-storage USB player."
-msgstr ""
+msgstr "iPod, MTP vai USB lielapjoma atmiņas atskaņotāju."
 
 #: main.html:57
 msgid "Queue manager."
@@ -571,25 +571,25 @@ msgstr "Rindas pārvaldnieks."
 
 #: main.html:63
 msgid "is a modern music player and library organizer"
-msgstr "ir mūsdienīgs mūzikas atskaņotājs un bibliotēkas organizētājs"
+msgstr "ir mūsdienīgs mūzikas atskaņotājs un bibliotēkas kārtotājs"
 
 #: main.html:67
 msgid "Clementine is a multiplatform music player."
-msgstr "Clementine ir daudzplatformu mūzikas atskaņotājs"
+msgstr "Clementine ir daudzplatformu mūzikas atskaņotājs."
 
 #: main.html:68
 msgid "It is inspired by"
-msgstr "To ir iedvesmojis"
+msgstr "To iedvesmojis"
 
 #: main.html:69
 msgid ""
 "focusing on a fast and easy-to-use interface for searching and playing your "
 "music."
-msgstr ""
+msgstr "kas galveno uzmanību pievērš ātrai un vienkāršai saskarnei mūzikas meklēšanai un atskaņošanai."
 
 #: main.html:81 main.html:94
 msgid "Download the latest version now"
-msgstr "Lejupielādē jaunāko versiju"
+msgstr "Lejupielādējiet jaunāko versiju tūlīt"
 
 #: main.html:89
 msgid "Download Clementine"
@@ -597,7 +597,7 @@ msgstr "Lejupielādēt Clementine"
 
 #: main.html:95
 msgid "for Windows, Mac OS X and Linux"
-msgstr "priekš Windows, Mac OS X un Linux"
+msgstr "sistēmām Windows, Mac OS X un Linux"
 
 #: main.html:100
 msgid "Announcement"
@@ -605,15 +605,15 @@ msgstr "Paziņojums"
 
 #: main.html:101
 msgid "Changelog"
-msgstr "Izmaiņas"
+msgstr "Izmaiņu žurnāls"
 
 #: main.html:102
 msgid "Show all downloads"
-msgstr "Parādīt visas lejupielādes"
+msgstr "Rādīt visas lejupielādes"
 
 #: main.html:122 main.html:124 screenshots.html:15 screenshots.html:38
 msgid "Screenshot"
-msgstr "Ekrānuzņēmums"
+msgstr "Ekrānattēls"
 
 #: main.html:138
 msgid "News"
@@ -621,11 +621,11 @@ msgstr "Jaunumi"
 
 #: main.html:152
 msgid "All releases and development builds"
-msgstr ""
+msgstr "Visi laidieni un izstrādes būvējumi"
 
 #: participate.html:7
 msgid "Need help?"
-msgstr "Nepieciešama palīdzība?"
+msgstr "Vajadzīga palīdzība?"
 
 #: participate.html:9
 msgid "Forum"
@@ -635,49 +635,49 @@ msgstr "Forums"
 msgid ""
 "Clementine uses GitHub Discussions for questions, help and general "
 "discussion."
-msgstr ""
+msgstr "Jautājumiem, palīdzībai un vispārīgām diskusijām Clementine izmanto GitHub Discussions."
 
 #: participate.html:14
 msgid "Support and discussion group"
-msgstr "Palīdzības un diskusiju grupa"
+msgstr "Atbalsta un diskusiju grupa"
 
 #: participate.html:19
 msgid "Collaborate"
-msgstr "Sadarboties"
+msgstr "Sadarbojieties"
 
 #: participate.html:21
 msgid "Reporting bugs and proposing patches"
-msgstr "Paziņot par kļūdām un ieteikt labojumus"
+msgstr "Ziņošana par kļūdām un ielāpu piedāvāšana"
 
 #: participate.html:23
 msgid "Clementine uses GitHub for development and issue tracking."
-msgstr "|zstrādei un kļūdu labošanai Clementine izmanto GitHub."
+msgstr "Clementine izstrādei un pieteikumu izsekošanai izmanto GitHub."
 
 #: participate.html:24
 msgid ""
 "If you have found a bug in Clementine, please head on over to the issue "
 "tracker and create a new issue."
-msgstr ""
+msgstr "Ja atradāt Clementine kļūdu, dodieties uz pieteikumu izsekotāju un izveidojiet jaunu pieteikumu."
 
 #: participate.html:27
 msgid "Issue tracker"
-msgstr "Problēmu izsekotājs"
+msgstr "Pieteikumu izsekotājs"
 
 #: participate.html:30
 msgid "Translating the interface"
-msgstr "Tulkot saskarni"
+msgstr "Saskarnes tulkošana"
 
 #: participate.html:32
 msgid ""
 "If you'd like to translate Clementine into another language you can do so on"
 " the Transifex translations page."
-msgstr "Ja vēlaties tulkot Clementine citā valodā, varat to darīt Transifex tulkošanas lapā. "
+msgstr "Ja vēlaties tulkot Clementine citā valodā, to var izdarīt Transifex tulkojumu lapā."
 
 #: participate.html:33
 msgid ""
 "You can either do the translation directly on Transifex, or download a .po "
 "file from the site and then email it back to us."
-msgstr "Jūs varat tulkot tieši Transifex lapā vai lejupielādēt vietnē .po failu un atsūtīt mums to atpakaļ e-pastā."
+msgstr "Varat tulkot tieši vietnē Transifex vai lejupielādēt no tās .po datni un pēc tam atsūtīt to mums pa e-pastu."
 
 #: participate.html:36
 msgid "Transifex translations"
@@ -685,7 +685,7 @@ msgstr "Transifex tulkojumi"
 
 #: participate.html:39
 msgid "Hacking"
-msgstr "Datorurķēšana"
+msgstr "Izstrāde"
 
 #: participate.html:41
 msgid "Development on Clementine happens in"
@@ -693,11 +693,11 @@ msgstr "Clementine izstrāde notiek"
 
 #: participate.html:43
 msgid "the git repository"
-msgstr ""
+msgstr "git repozitorijā"
 
 #: participate.html:44
 msgid "Check out the code by running:"
-msgstr "Pārbaudiet kodu palaižot:"
+msgstr "Lai iegūtu kodu, izpildiet:"
 
 #: participate.html:50
 msgid "How to compile Clementine from source"
@@ -705,55 +705,55 @@ msgstr "Kā kompilēt Clementine no pirmkoda"
 
 #: participate.html:54
 msgid "Remote application for Android"
-msgstr "Android vadības aplikācija "
+msgstr "Tālvadības lietotne sistēmai Android"
 
 #: participate.html:56
 msgid ""
 "Clementine Remote is hosted on <a href=\"https://github.com/clementine-"
 "player/Android-Remote\">another GitHub repository</a>."
-msgstr ""
+msgstr "Clementine Remote pirmkods atrodas <a href=\"https://github.com/clementine-player/Android-Remote\">citā GitHub repozitorijā</a>."
 
 #: participate.html:57
 msgid ""
 "You can report issues and propose patches on <a "
 "href=\"https://github.com/clementine-player/Android-Remote/issues\">its bug "
 "tracker</a>."
-msgstr ""
+msgstr "Par problēmām ziņot un ielāpus piedāvāt var <a href=\"https://github.com/clementine-player/Android-Remote/issues\">tā kļūdu izsekotājā</a>."
 
 #: participate.html:58 participate.html:64
 msgid ""
 "You can translate the interface on <a "
 "href=\"https://explore.transifex.com/davidsansome/clementine-remot/\">this "
 "Transifex project</a>."
-msgstr "Jūs varat tulkot saskarni šajā Transifex projektā</a>: <a href=\"https://explore.transifex.com/davidsansome/clementine-remot/\">."
+msgstr "Saskarni var tulkot <a href=\"https://explore.transifex.com/davidsansome/clementine-remot/\">šajā Transifex projektā</a>."
 
 #: participate.html:60
 msgid "Remote application for iOS"
-msgstr ""
+msgstr "Tālvadības lietotne sistēmai iOS"
 
 #: participate.html:62
 msgid ""
 "Clementine Remote for iPhone and iPad is hosted on <a "
 "href=\"https://github.com/clementine-player/iOS-Remote\">another GitHub "
 "repository</a>."
-msgstr ""
+msgstr "Clementine Remote pirmkods ierīcēm iPhone un iPad atrodas <a href=\"https://github.com/clementine-player/iOS-Remote\">citā GitHub repozitorijā</a>."
 
 #: participate.html:63
 msgid ""
 "You can report issues and propose patches on <a "
 "href=\"https://github.com/clementine-player/iOS-Remote/issues\">its bug "
 "tracker</a>."
-msgstr ""
+msgstr "Par problēmām ziņot un ielāpus piedāvāt var <a href=\"https://github.com/clementine-player/iOS-Remote/issues\">tā kļūdu izsekotājā</a>."
 
 #: participate.html:68
 msgid "Social Networking"
-msgstr "Sociālie Tīkli"
+msgstr "Sociālie tīkli"
 
 #: participate.html:70
 msgid ""
 "We'd love to see you support Clementine by joining us on your favourite "
 "social networking site!"
-msgstr "Priecāsimies, ja atbalstīsiet Clementine, pievienojoties mums jūsu mīļākajā sociālajā tīklā!"
+msgstr "Priecāsimies, ja atbalstīsiet Clementine, pievienojoties mums savā iecienītajā sociālajā tīklā!"
 
 #: participate.html:74
 msgid "Clementine on Facebook"
@@ -768,32 +768,32 @@ msgid ""
 "Currently, we do not need money and as so we do not accept money donation. "
 "If you like our software and want to help us, you can <a href=\"#social-"
 "networking\">support us</a> and spread the word."
-msgstr "Mums šobrīd nav nepieciešama nauda, tāpēc nepieņemam naudas ziedojumus. Ja jums patīk mūsu programmatūra un vēlaties mums palīdzēt, jūs varat atbalstīt mūs <a href=\"#social-networking\"> un padalīties. "
+msgstr "Pašlaik mums nauda nav vajadzīga, tāpēc naudas ziedojumus nepieņemam. Ja jums patīk mūsu programmatūra un vēlaties palīdzēt, varat <a href=\"#social-networking\">mūs atbalstīt</a> un pastāstīt par mums citiem."
 
 #: participate.html:81
 msgid ""
 "You can also help by <a href=\"#collaborate\">participating to the software "
 "development, as explained above</a>."
-msgstr "Jūs arī varat palīdzēt <a href=\"#collaborate\">, piedaloties programmatūras uzlabošanā, kā iepriekš minēts </a>."
+msgstr "Varat arī palīdzēt, <a href=\"#collaborate\">piedaloties programmatūras izstrādē, kā aprakstīts augstāk</a>."
 
 #: participate.html:82
 msgid ""
 "But if you still want to spend some money to make us happy, you can make a "
 "donation to one of these charity organizations we like"
-msgstr "Taču ja vēlaties tērēt naudu, lai padarītu mūs priecīgus, varat ziedot kādai no šīm labdarības organizācijām, kuras mēs atbalstam"
+msgstr "Bet, ja tomēr vēlaties tērēt naudu, lai mūs iepriecinātu, varat ziedot kādai no šīm labdarības organizācijām, kas mums patīk"
 
 #: participate.html:82
 msgid "and let us know:"
-msgstr "un paziņojiet par to mums:"
+msgstr "un paziņojiet mums:"
 
 #: participate.html:85
 msgid ""
 "<a href=\"https://www.msf.org/\">M&eacute;decins Sans Fronti&egrave;res</a>"
-msgstr ""
+msgstr "<a href=\"https://www.msf.org/\">M&eacute;decins Sans Fronti&egrave;res</a> („Ārsti bez robežām”)"
 
 #: participate.html:86
 msgid "<a href=\"https://www.actionagainsthunger.org/\">Action Against Hunger</a>"
-msgstr ""
+msgstr "<a href=\"https://www.actionagainsthunger.org/\">Action Against Hunger</a>"
 
 #: participate.html:87
 msgid "<a href=\"https://www.eff.org/\">Electronic Frontier Foundation</a>"
@@ -803,60 +803,60 @@ msgstr "<a href=\"https://www.eff.org/\">Electronic Frontier Foundation</a>"
 msgid ""
 "Clementine is a music player that runs on your computer. It has no accounts,"
 " analytics, advertising or tracking."
-msgstr ""
+msgstr "Clementine ir mūzikas atskaņotājs, kas darbojas jūsu datorā. Tam nav kontu, analītikas, reklāmu vai izsekošanas."
 
 #: privacy.html:11
 msgid ""
 "It connects to other computers only for the features you use, and this page "
 "lists what it sends, and to whom."
-msgstr ""
+msgstr "Tas savienojas ar citiem datoriem tikai jūsu lietotajām iespējām, un šajā lapā ir uzskaitīts, ko un kam tas sūta."
 
 #: privacy.html:12
 #, python-format
 msgid ""
 "Clementine Remote, the app for controlling Clementine from your phone, has "
 "its own privacy policies for %(android)s and %(ios)s."
-msgstr ""
+msgstr "Clementine Remote — lietotnei Clementine vadīšanai no tālruņa — ir atsevišķas privātuma politikas sistēmām %(android)s un %(ios)s."
 
 #: privacy.html:14
 msgid "Crash reports"
-msgstr ""
+msgstr "Avārijas ziņojumi"
 
 #: privacy.html:16
 msgid ""
 "The macOS and Windows builds, and the Debian, Ubuntu and Fedora packages, "
 "published by the Clementine project can send a report to Clementine's "
 "developers when Clementine crashes, so they can fix the problem."
-msgstr ""
+msgstr "Clementine projekta publicētie macOS un Windows būvējumi un Debian, Ubuntu un Fedora pakotnes var nosūtīt Clementine izstrādātājiem ziņojumu, kad Clementine avarē, lai viņi varētu novērst problēmu."
 
 #: privacy.html:17
 msgid "Packages made by Linux distributions themselves never send reports."
-msgstr ""
+msgstr "Pašu Linux distributīvu veidotās pakotnes ziņojumus nekad nesūta."
 
 #: privacy.html:18
 msgid ""
 "The next time Clementine starts after a crash, it asks whether to send the "
 "report. Nothing is sent unless you agree, and you're asked again each time."
-msgstr ""
+msgstr "Kad Clementine pēc avārijas tiek palaista nākamreiz, tā jautā, vai nosūtīt ziņojumu. Bez jūsu piekrišanas nekas netiek sūtīts, un katru reizi jautājums tiek uzdots no jauna."
 
 #: privacy.html:19
 msgid ""
 "You can turn the question off in Preferences, under Behavior; turning it off"
 " deletes reports that haven't been sent."
-msgstr ""
+msgstr "Jautājumu var izslēgt iestatījumu sadaļā „Uzvedība”; to izslēdzot, vēl nenosūtītie ziņojumi tiek izdzēsti."
 
 #: privacy.html:21
 msgid ""
 "A report says what Clementine was doing when it crashed: the code it was "
 "running and part of the memory it was using, the version of Clementine, and "
 "the version of the operating system and the type of processor."
-msgstr ""
+msgstr "Ziņojumā ir norādīts, ko Clementine darīja avārijas brīdī: izpildītais kods un daļa izmantotās atmiņas, Clementine versija, operētājsistēmas versija un procesora veids."
 
 #: privacy.html:22
 msgid ""
 "Because it includes some of Clementine's memory, it can include file names, "
 "which can include your user name, and the titles of songs you were playing."
-msgstr ""
+msgstr "Tā kā ziņojumā ir daļa Clementine atmiņas, tajā var būt datņu nosaukumi, kuros var būt jūsu lietotājvārds, un atskaņoto dziesmu nosaukumi."
 
 #: privacy.html:23
 msgid ""
@@ -864,50 +864,50 @@ msgid ""
 "closing a playlist or connecting a device. These are described in fixed "
 "words written into Clementine, which never include your files, songs or "
 "anything else of yours."
-msgstr ""
+msgstr "Tajā ir uzskaitītas arī dažas pēdējās darbības, ko Clementine veica pirms avārijas, piemēram, atskaņošanas saraksta aizvēršana vai savienošanās ar ierīci. Tās ir aprakstītas ar nemainīgiem, Clementine ierakstītiem vārdiem, kuros nekad nav jūsu datņu, dziesmu vai citu jūsu datu."
 
 #: privacy.html:24
 msgid ""
 "Reports are sent to Sentry, which stores them for us in the EU, without the "
 "IP address they were sent from, and deletes them after at most 90 days."
-msgstr ""
+msgstr "Ziņojumi tiek nosūtīti uz Sentry, kas tos mūsu vajadzībām glabā ES bez IP adreses, no kuras tie sūtīti, un izdzēš ne vēlāk kā pēc 90 dienām."
 
 #: privacy.html:25
 msgid ""
 "They are used only to fix crashes, and only Clementine's developers can see "
 "them."
-msgstr ""
+msgstr "Tie tiek izmantoti tikai avāriju novēršanai, un tos var redzēt tikai Clementine izstrādātāji."
 
 #: privacy.html:27
 msgid "Updates"
-msgstr ""
+msgstr "Atjauninājumi"
 
 #: privacy.html:29
 msgid ""
 "On macOS, Clementine asks whether it may check for updates automatically."
-msgstr ""
+msgstr "Sistēmā macOS Clementine jautā, vai tā drīkst automātiski pārbaudīt atjauninājumus."
 
 #: privacy.html:30
 msgid ""
 "Checking downloads a list of releases from data.clementine-player.org, which"
 " sees which version of Clementine you have."
-msgstr ""
+msgstr "Pārbaudot tiek lejupielādēts laidienu saraksts no data.clementine-player.org, kas redz, kāda Clementine versija jums ir."
 
 #: privacy.html:31
 msgid ""
 "On Windows you can download new releases from this website, and on Linux "
 "your distribution's package manager updates Clementine."
-msgstr ""
+msgstr "Sistēmā Windows jaunos laidienus var lejupielādēt šajā vietnē, bet sistēmā Linux Clementine atjaunina distributīva pakotņu pārvaldnieks."
 
 #: privacy.html:33
 msgid "Clementine's own services"
-msgstr ""
+msgstr "Clementine pakalpojumi"
 
 #: privacy.html:35
 msgid ""
 "Some features use services the Clementine project runs at data.clementine-"
 "player.org:"
-msgstr ""
+msgstr "Dažas iespējas izmanto pakalpojumus, ko Clementine projekts uztur vietnē data.clementine-player.org:"
 
 #: privacy.html:38
 msgid ""
@@ -916,7 +916,7 @@ msgid ""
 "with Google and Spotify on your behalf, so those services see only the "
 "artist's name, and keeps the answers for a while so it doesn't have to ask "
 "again."
-msgstr ""
+msgstr "Izpildītāja informācijas rūts nosūta pašlaik atskaņotā izpildītāja nosaukumu un jūsu valodu, lai ielādētu biogrāfiju un fotoattēlus. Mūsu serveris tos jūsu vietā uzmeklē pakalpojumos Google un Spotify, tāpēc šie pakalpojumi redz tikai izpildītāja nosaukumu, un kādu laiku glabā atbildes, lai nebūtu jāvaicā vēlreiz."
 
 #: privacy.html:39
 msgid ""
@@ -924,126 +924,137 @@ msgid ""
 " passes a one-time sign-in code back to Clementine on your computer. "
 "Clementine then signs in with the service directly, and the code can't be "
 "used again."
-msgstr ""
+msgstr "Pierakstoties pakalpojumā Box vai Dropbox, atgriešanās Clementine notiek caur mūsu serveri, kas nodod vienreizēju pierakstīšanās kodu Clementine jūsu datorā. Pēc tam Clementine pierakstās pakalpojumā tieši, un kodu vairs nevar izmantot."
 
 #: privacy.html:40
 msgid ""
 "The Rainy Mood background stream and the Icecast radio directory are opened "
 "through our server, which counts how many times each is used, without "
 "recording who used it."
-msgstr ""
+msgstr "Rainy Mood fona straume un Icecast radio katalogs tiek atvērti caur mūsu serveri, kas uzskaita, cik reižu katrs ir lietots, nereģistrējot, kas to lietojis."
 
-#: privacy.html:43
+#: privacy.html:41
+msgid ""
+"If you pair an iPhone with Clementine and change what the phone keeps, "
+"Clementine asks our server to wake the phone, and it passes that on to "
+"Apple. It gets the address Apple gave the phone for this, and a message only"
+" the phone can read, and keeps neither. Android phones are woken without our"
+" server, through the push service the phone uses, such as Google's."
+msgstr "Ja savienojat iPhone pārī ar Clementine un maināt to, kas tālrunī tiek glabāts, Clementine lūdz mūsu serverim pamodināt tālruni, un serveris šo lūgumu nodod uzņēmumam Apple. Serveris saņem adresi, ko Apple šim nolūkam piešķīris tālrunim, un ziņojumu, ko var izlasīt tikai tālrunis, un neglabā ne vienu, ne otru. Android tālruņi tiek pamodināti bez mūsu servera, izmantojot tālruņa lietoto push pakalpojumu, piemēram, Google."
+
+#: privacy.html:44
 msgid ""
 "These services run on Google Cloud, which keeps a log of the requests made "
 "to them, including the IP address they came from, for 30 days. We use the "
 "logs only to keep the services running."
-msgstr ""
+msgstr "Šie pakalpojumi darbojas platformā Google Cloud, kas 30 dienas glabā tiem veikto pieprasījumu žurnālu, tostarp IP adresi, no kuras tie nākuši. Žurnālus izmantojam tikai, lai uzturētu pakalpojumu darbību."
 
-#: privacy.html:45
+#: privacy.html:46
 msgid "Services you choose to use"
-msgstr ""
+msgstr "Pakalpojumi, ko izvēlaties lietot"
 
-#: privacy.html:47
+#: privacy.html:48
 msgid ""
 "Clementine sends requests straight to other services when you use the "
 "features that need them. Each sees your IP address and what Clementine asks "
 "it, and handles them under its own privacy policy:"
-msgstr ""
+msgstr "Kad lietojat iespējas, kurām nepieciešami citi pakalpojumi, Clementine sūta pieprasījumus tieši tiem. Katrs no tiem redz jūsu IP adresi un Clementine pieprasījumu un apstrādā tos saskaņā ar savu privātuma politiku:"
 
-#: privacy.html:50
+#: privacy.html:51
 msgid ""
 "Last.fm: the songs you play, if you sign in to Last.fm and turn on "
 "scrobbling, and the song that's playing, when the song information pane "
 "shows information about it."
-msgstr ""
-
-#: privacy.html:51
-msgid ""
-"Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
-"album covers: the artist and album."
-msgstr ""
+msgstr "Last.fm: jūsu atskaņotās dziesmas, ja pierakstāties Last.fm un ieslēdzat atskaņojumu nosūtīšanu, un pašlaik atskaņotā dziesma, kad par to tiek rādīta informācija dziesmas informācijas rūtī."
 
 #: privacy.html:52
 msgid ""
-"LRCLIB, when the song information pane shows lyrics: the song's title, "
-"artist, album and length."
-msgstr ""
+"Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
+"album covers: the artist and album."
+msgstr "Last.fm, MusicBrainz, Cover Art Archive un Discogs, kad meklējat albumu vākus: izpildītājs un albums."
 
 #: privacy.html:53
 msgid ""
-"AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
-" an audio fingerprint of the song, and the tags it finds."
-msgstr ""
+"LRCLIB, when the song information pane shows lyrics: the song's title, "
+"artist, album and length."
+msgstr "LRCLIB, kad dziesmas informācijas rūtī tiek rādīti dziesmas vārdi: dziesmas nosaukums, izpildītājs, albums un garums."
 
 #: privacy.html:54
+msgid ""
+"AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
+" an audio fingerprint of the song, and the tags it finds."
+msgstr "AcoustID un MusicBrainz, kad liekat Clementine aizpildīt dziesmas birkas: dziesmas audio digitālais nospiedums un atrastās birkas."
+
+#: privacy.html:55
 msgid ""
 "Internet radio, music and podcast services, such as SomaFM, Radio Browser, "
 "Jamendo, Magnatune, DI.fm and gpodder.net: what you browse, search for and "
 "play."
-msgstr ""
+msgstr "Interneta radio, mūzikas un raidierakstu pakalpojumi, piemēram, SomaFM, Radio Browser, Jamendo, Magnatune, DI.fm un gpodder.net: ko jūs pārlūkojat, meklējat un atskaņojat."
 
-#: privacy.html:55
+#: privacy.html:56
 msgid ""
 "Cloud storage and music servers you connect, such as Google Drive, Dropbox, "
 "OneDrive, Box, Seafile, Subsonic and Plex: the requests for your music "
 "there."
-msgstr ""
+msgstr "Jūsu pievienotās mākoņkrātuves un mūzikas serveri, piemēram, Google disks, Dropbox, OneDrive, Box, Seafile, Subsonic un Plex: pieprasījumi pēc tajos esošās jūsu mūzikas."
 
-#: privacy.html:58
+#: privacy.html:59
 msgid ""
 "The user names, passwords and sign-in tokens you give Clementine for these "
 "services are kept in Clementine's settings on your computer, and are sent "
 "only to the service they belong to."
-msgstr ""
+msgstr "Lietotājvārdi, paroles un pierakstīšanās marķieri, ko norādāt Clementine šiem pakalpojumiem, tiek glabāti Clementine iestatījumos jūsu datorā un tiek sūtīti tikai tam pakalpojumam, kuram tie pieder."
 
-#: privacy.html:60
+#: privacy.html:61
 msgid "Your local network"
-msgstr ""
-
-#: privacy.html:62
-msgid ""
-"Clementine finds AirPlay and Sonos speakers on your local network, and sends"
-" music only to the ones you choose."
-msgstr ""
+msgstr "Jūsu lokālais tīkls"
 
 #: privacy.html:63
 msgid ""
-"If you turn on the network remote, Clementine Remote on your phone can "
-"control it, browse your library and download songs from it."
-msgstr ""
+"Clementine finds AirPlay and Sonos speakers on your local network, and sends"
+" music only to the ones you choose."
+msgstr "Clementine atrod AirPlay un Sonos skaļruņus jūsu lokālajā tīklā un sūta mūziku tikai uz tiem, kurus izvēlaties."
 
 #: privacy.html:64
-msgid "This all stays on your local network."
-msgstr ""
+msgid ""
+"If you turn on the network remote, Clementine Remote on your phone can "
+"control it, browse your library and download songs from it."
+msgstr "Ja ieslēdzat tīkla tālvadību, tālrunī esošā Clementine Remote var vadīt Clementine, pārlūkot jūsu bibliotēku un lejupielādēt no tās dziesmas."
 
-#: privacy.html:66
+#: privacy.html:65
+msgid ""
+"This all stays on your local network, apart from waking a paired phone, as "
+"described above."
+msgstr "Tas viss paliek jūsu lokālajā tīklā, izņemot pārī savienota tālruņa pamodināšanu, kā aprakstīts iepriekš."
+
+#: privacy.html:67
 msgid "This website"
-msgstr ""
+msgstr "Šī vietne"
 
-#: privacy.html:68
+#: privacy.html:69
 msgid ""
 "This website has no analytics, advertising or cookies. It runs on Google "
 "Cloud, which keeps a log of the pages requested, including the IP address "
 "they came from, for 30 days."
-msgstr ""
-
-#: privacy.html:69
-msgid "Pages in Burmese load a font from Google Fonts."
-msgstr ""
+msgstr "Šajā vietnē nav analītikas, reklāmu vai sīkdatņu. Tā darbojas platformā Google Cloud, kas 30 dienas glabā pieprasīto lapu žurnālu, tostarp IP adresi, no kuras nākuši pieprasījumi."
 
 #: privacy.html:70
+msgid "Pages in Burmese load a font from Google Fonts."
+msgstr "Birmiešu valodas lapas ielādē fontu no Google Fonts."
+
+#: privacy.html:71
 msgid "Downloads come from GitHub, which has its own privacy policy."
-msgstr ""
+msgstr "Lejupielādes nodrošina GitHub, kam ir sava privātuma politika."
 
-#: privacy.html:72
+#: privacy.html:73
 msgid "More information"
-msgstr ""
-
-#: privacy.html:75
-msgid "Clementine's source code, where you can check all of this"
-msgstr ""
+msgstr "Plašāka informācija"
 
 #: privacy.html:76
+msgid "Clementine's source code, where you can check all of this"
+msgstr "Clementine pirmkods, kurā to visu var pārbaudīt"
+
+#: privacy.html:77
 msgid "Questions: open an issue on GitHub"
-msgstr ""
+msgstr "Jautājumi: izveidojiet pieteikumu vietnē GitHub"

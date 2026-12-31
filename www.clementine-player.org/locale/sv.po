@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:53+0000\n"
+"POT-Creation-Date: 2026-12-26 16:33+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
 "Last-Translator: elfa <thomas.elfstrom@gmail.com>, 2013\n"
 "Language-Team: Swedish (http://app.transifex.com/davidsansome/clementine/language/sv/)\n"
@@ -101,36 +101,36 @@ msgstr "Integritetspolicy"
 
 #: base.html:74 code-signing.html:2 code-signing.html:7
 msgid "Windows code signing policy"
-msgstr ""
+msgstr "Policy för kodsignering i Windows"
 
 #: code-signing.html:9
 msgid ""
 "This policy covers Clementine for Windows. The macOS build is signed with an"
 " Apple Developer ID instead."
-msgstr ""
+msgstr "Den här policyn gäller Clementine för Windows. Versionen för macOS signeras i stället med ett Apple Developer ID."
 
 #: code-signing.html:13
 msgid "What is signed"
-msgstr ""
+msgstr "Det här signeras"
 
 #: code-signing.html:15
 msgid ""
 "The Windows installer is signed, and so are the programs in it that "
 "Clementine builds: clementine.exe, clementine-tagreader.exe and the "
 "uninstaller."
-msgstr ""
+msgstr "Installationsprogrammet för Windows signeras, liksom de medföljande program som Clementine-projektet bygger: clementine.exe, clementine-tagreader.exe och avinstallationsprogrammet."
 
 #: code-signing.html:16
 msgid ""
 "They are built from the source code in Clementine's GitHub repository by "
 "GitHub Actions, and SignPath checks that they were before signing them."
-msgstr ""
+msgstr "GitHub Actions bygger programmen från källkoden i Clementines GitHub-förråd. SignPath kontrollerar att programmen har byggts på det sättet innan tjänsten signerar dem."
 
 #: code-signing.html:17
 msgid ""
 "The installer also holds libraries and programs other projects build, such "
 "as Qt, GStreamer and Sentry's crash handler. Clementine doesn't sign those."
-msgstr ""
+msgstr "Installationsprogrammet innehåller också bibliotek och program som andra projekt bygger, till exempel Qt, GStreamer och Sentrys kraschhanterare. Clementine signerar inte dessa."
 
 #: code-signing.html:20 data.py:156
 msgid "Source code"
@@ -138,38 +138,38 @@ msgstr "Källkod"
 
 #: code-signing.html:21
 msgid "Build workflow"
-msgstr ""
+msgstr "Arbetsflöde för programbyggen"
 
 #: code-signing.html:24
 msgid "Team roles"
-msgstr ""
+msgstr "Roller i projektgruppen"
 
 #: code-signing.html:27
 msgid "Committers and reviewers:"
-msgstr ""
+msgstr "Personer som checkar in eller granskar kod:"
 
 #: code-signing.html:27
 msgid "members of the clementine-player organization on GitHub"
-msgstr ""
+msgstr "medlemmar i organisationen clementine-player på GitHub"
 
 #: code-signing.html:28
 msgid "Approvers:"
-msgstr ""
+msgstr "Ansvariga för att godkänna utgåvor:"
 
 #: code-signing.html:31
 msgid ""
 "Every change from someone outside the team is reviewed before it is merged, "
 "and every signed release is approved by hand."
-msgstr ""
+msgstr "Alla ändringar från personer utanför projektgruppen granskas innan de införlivas i koden. Varje signerad utgåva godkänns manuellt."
 
 #: code-signing.html:33
 msgid "Privacy"
-msgstr ""
+msgstr "Integritet"
 
 #: code-signing.html:35
 msgid ""
 "See the privacy policy for what Clementine sends to other networked systems."
-msgstr ""
+msgstr "I integritetspolicyn kan du läsa vad Clementine skickar till andra system via nätverket."
 
 #: data.py:10 data.py:34
 msgid "Controlling playback from the Android app"
@@ -197,7 +197,7 @@ msgstr "Internettjänster i %(platform)s"
 #: data.py:31
 msgid ""
 "Playlist tab, while listening to songs from multiples Internet services"
-msgstr "Spellistefliken under uppspelning av musik från flera internettjänster"
+msgstr "Spellistefliken när låtar från flera internettjänster spelas upp"
 
 #: data.py:32
 msgid "Subsonic integration"
@@ -309,7 +309,7 @@ msgstr "Last.fm-radio baserad på taggar"
 
 #: data.py:74
 msgid "Searching the library"
-msgstr "Sökning i biblioteket"
+msgstr "Sökning i musikbiblioteket"
 
 #: data.py:75 data.py:81
 msgid "The tag editor on Windows"
@@ -337,7 +337,7 @@ msgstr "Källkod"
 
 #: downloads.html:7
 msgid "Latest downloads"
-msgstr "Senaste hämtningar"
+msgstr "Senaste versionerna"
 
 #: downloads.html:11
 msgid "Get the latest stable version of Clementine for your operating system."
@@ -360,7 +360,7 @@ msgid ""
 "Add Clementine's apt repository to get new versions with the rest of your "
 "updates. It has packages for the current releases of Debian and Ubuntu, and "
 "Ubuntu-based distributions such as Linux Mint, for 64-bit PCs and ARM."
-msgstr "Lägg till Clementines apt-förråd för att få nya versioner tillsammans med dina övriga uppdateringar. Förrådet innehåller paket för aktuella versioner av Debian och Ubuntu samt Ubuntu-baserade distributioner som Linux Mint, för 64-bitarsdatorer och ARM."
+msgstr "Lägg till Clementines apt-förråd för att få nya versioner tillsammans med dina övriga uppdateringar. Där finns paket för 64-bitarsdatorer och ARM. Paketen är avsedda för aktuella versioner av Debian och Ubuntu samt för Ubuntu-baserade distributioner som Linux Mint."
 
 #: downloads.html:74
 msgid "The repository is signed with this key:"
@@ -375,17 +375,17 @@ msgid ""
 "Add Clementine's COPR repository to get new versions with the rest of your "
 "updates. It has packages for the current releases of Fedora, for 64-bit PCs "
 "and ARM."
-msgstr "Lägg till Clementines COPR-förråd för att få nya versioner tillsammans med dina övriga uppdateringar. Förrådet innehåller paket för aktuella versioner av Fedora, för 64-bitarsdatorer och ARM."
+msgstr "Lägg till Clementines COPR-förråd för att få nya versioner tillsammans med dina övriga uppdateringar. Där finns paket för 64-bitarsdatorer och ARM med aktuella versioner av Fedora."
 
 #: downloads.html:84
 msgid ""
 "If you already have Fedora's own Clementine package, which is older, replace"
 " it with this one:"
-msgstr "Om du redan har Fedoras eget Clementine-paket, som är äldre, ersätter du det med detta:"
+msgstr "Om du redan har Fedoras eget, äldre Clementine-paket byter du till det nya så här:"
 
 #: downloads.html:88
 msgid "The first time, dnf asks you to trust the repository's signing key:"
-msgstr "Första gången ber dnf dig att lita på förrådets signeringsnyckel:"
+msgstr "Första gången frågar dnf om du litar på förrådets signeringsnyckel:"
 
 #: downloads.html:93 downloads.html:118
 msgid "Other Downloads"
@@ -444,7 +444,7 @@ msgstr "Om Clementine och dess funktioner"
 
 #: main.html:9
 msgid "Search and play your local music library."
-msgstr "Sök efter och spela upp musik ur ditt lokala bibliotek."
+msgstr "Sök efter och spela upp musik i ditt lokala musikbibliotek."
 
 #: main.html:10
 msgid "Listen to internet radio from"
@@ -472,7 +472,7 @@ msgstr "Skrobbla det du spelar till"
 
 #: main.html:38
 msgid "Create smart playlists and dynamic playlists."
-msgstr "Skapa smarta spellistor och dynamiska spellistor."
+msgstr "Skapa smarta och dynamiska spellistor."
 
 #: main.html:39
 msgid "Tabbed playlists, import and export M3U, XSPF, PLS, ASX and WPL."
@@ -510,7 +510,7 @@ msgstr "Artistbiografier och artistfoton."
 msgid ""
 "Transcode music into MP3, Ogg Vorbis, Ogg Opus, Ogg Speex, FLAC, AAC, WMA or"
 " WAV."
-msgstr "Omkoda musik till MP3, Ogg Vorbis, Ogg Opus, Ogg Speex, FLAC, AAC, WMA eller WAV."
+msgstr "Koda om musik till MP3, Ogg Vorbis, Ogg Opus, Ogg Speex, FLAC, AAC, WMA eller WAV."
 
 #: main.html:47
 msgid "Edit tags and organise your music."
@@ -540,7 +540,7 @@ msgstr "Välj ljust eller mörkt tema, eller följ systemets tema."
 #: main.html:53
 msgid ""
 "Native desktop notifications and media controls on Linux, macOS and Windows."
-msgstr "Inbyggda skrivbordsaviseringar och mediekontroller i Linux, macOS och Windows."
+msgstr "Använd systemets egna skrivbordsaviseringar och mediekontroller i Linux, macOS och Windows."
 
 #: main.html:54
 msgid "Remote control using"
@@ -566,7 +566,7 @@ msgstr "MPRIS eller kommandoraden."
 msgid ""
 "With Clementine Remote, browse your library and internet services, download "
 "songs, and play Clementine's music on your phone."
-msgstr "Med Clementine Remote kan du bläddra i musikbiblioteket och bland internettjänster, hämta låtar och spela musiken från Clementine på telefonen."
+msgstr "Med Clementine Remote kan du bläddra i musikbiblioteket och bland internettjänster, hämta låtar och spela upp musik från Clementine på telefonen."
 
 #: main.html:56
 msgid "Copy music to your"
@@ -574,7 +574,7 @@ msgstr "Kopiera musik till din"
 
 #: main.html:56
 msgid "iPod, MTP or mass-storage USB player."
-msgstr "iPod, MTP-spelare eller USB-spelare med masslagringsstöd."
+msgstr "iPod, MTP-spelare eller USB-spelare med stöd för masslagring."
 
 #: main.html:57
 msgid "Queue manager."
@@ -596,7 +596,7 @@ msgstr "Den är inspirerad av"
 msgid ""
 "focusing on a fast and easy-to-use interface for searching and playing your "
 "music."
-msgstr "med fokus på ett snabbt och lättanvänt gränssnitt för sökning och uppspelning av din musik."
+msgstr "med fokus på ett snabbt och lättanvänt gränssnitt där du kan söka efter och spela upp din musik."
 
 #: main.html:81 main.html:94
 msgid "Download the latest version now"
@@ -612,7 +612,7 @@ msgstr "för Windows, Mac OS X och Linux"
 
 #: main.html:100
 msgid "Announcement"
-msgstr "Nyheter"
+msgstr "Versionsmeddelande"
 
 #: main.html:101
 msgid "Changelog"
@@ -676,7 +676,7 @@ msgstr "Ärendehanterare"
 
 #: participate.html:30
 msgid "Translating the interface"
-msgstr "Översätta gränssnittet"
+msgstr "Översätt gränssnittet"
 
 #: participate.html:32
 msgid ""
@@ -736,7 +736,7 @@ msgid ""
 "You can translate the interface on <a "
 "href=\"https://explore.transifex.com/davidsansome/clementine-remot/\">this "
 "Transifex project</a>."
-msgstr "Du kan översätta gränssnittet på <a href=\"https://explore.transifex.com/davidsansome/clementine-remot/\">det här Transifex-projektet</a>."
+msgstr "Du kan översätta gränssnittet i <a href=\"https://explore.transifex.com/davidsansome/clementine-remot/\">det här Transifex-projektet</a>."
 
 #: participate.html:60
 msgid "Remote application for iOS"
@@ -764,7 +764,7 @@ msgstr "Sociala medier"
 msgid ""
 "We'd love to see you support Clementine by joining us on your favourite "
 "social networking site!"
-msgstr "Du kan stödja Clementine genom att följa oss på den sociala plattform du gillar bäst!"
+msgstr "Stöd gärna Clementine genom att följa oss på det sociala nätverk du gillar bäst!"
 
 #: participate.html:74
 msgid "Clementine on Facebook"
@@ -791,11 +791,11 @@ msgstr "Du kan också <a href=\"#collaborate\">delta i utvecklingen av programme
 msgid ""
 "But if you still want to spend some money to make us happy, you can make a "
 "donation to one of these charity organizations we like"
-msgstr "Om du ändå vill skänka pengar för att göra oss glada kan du donera till någon av de välgörenhetsorganisationer som vi uppskattar"
+msgstr "Om du ändå vill skänka pengar får du gärna ge ett bidrag till någon av de här välgörenhetsorganisationerna som vi uppskattar"
 
 #: participate.html:82
 msgid "and let us know:"
-msgstr "och meddela oss:"
+msgstr "och berätta det för oss:"
 
 #: participate.html:85
 msgid ""
@@ -814,60 +814,60 @@ msgstr "<a href=\"https://www.eff.org/\">Electronic Frontier Foundation</a>"
 msgid ""
 "Clementine is a music player that runs on your computer. It has no accounts,"
 " analytics, advertising or tracking."
-msgstr ""
+msgstr "Clementine är en musikspelare som körs på din dator. Programmet har inga användarkonton och visar ingen reklam. Det spårar dig inte och analyserar inte hur du använder det."
 
 #: privacy.html:11
 msgid ""
 "It connects to other computers only for the features you use, and this page "
 "lists what it sends, and to whom."
-msgstr ""
+msgstr "Clementine ansluter bara till andra datorer för de funktioner du använder. Här kan du se vad programmet skickar och till vem."
 
 #: privacy.html:12
 #, python-format
 msgid ""
 "Clementine Remote, the app for controlling Clementine from your phone, has "
 "its own privacy policies for %(android)s and %(ios)s."
-msgstr ""
+msgstr "Med appen Clementine Remote kan du styra Clementine från telefonen. Appen har egna integritetspolicyer för %(android)s och %(ios)s."
 
 #: privacy.html:14
 msgid "Crash reports"
-msgstr ""
+msgstr "Kraschrapporter"
 
 #: privacy.html:16
 msgid ""
 "The macOS and Windows builds, and the Debian, Ubuntu and Fedora packages, "
 "published by the Clementine project can send a report to Clementine's "
 "developers when Clementine crashes, so they can fix the problem."
-msgstr ""
+msgstr "När Clementine kraschar kan programmet skicka en rapport till utvecklarna så att de kan åtgärda problemet. Det gäller Clementine-projektets egna versioner för macOS och Windows samt projektets paket för Debian, Ubuntu och Fedora."
 
 #: privacy.html:17
 msgid "Packages made by Linux distributions themselves never send reports."
-msgstr ""
+msgstr "Paket som Linuxdistributionerna själva tar fram skickar aldrig några rapporter."
 
 #: privacy.html:18
 msgid ""
 "The next time Clementine starts after a crash, it asks whether to send the "
 "report. Nothing is sent unless you agree, and you're asked again each time."
-msgstr ""
+msgstr "Nästa gång Clementine startar efter en krasch får du frågan om du vill skicka rapporten. Inget skickas utan ditt godkännande och du får frågan på nytt efter varje krasch."
 
 #: privacy.html:19
 msgid ""
 "You can turn the question off in Preferences, under Behavior; turning it off"
 " deletes reports that haven't been sent."
-msgstr ""
+msgstr "Du kan stänga av frågan under ”Beteende” i ”Inställningar”. Då raderas de rapporter som inte har skickats."
 
 #: privacy.html:21
 msgid ""
 "A report says what Clementine was doing when it crashed: the code it was "
 "running and part of the memory it was using, the version of Clementine, and "
 "the version of the operating system and the type of processor."
-msgstr ""
+msgstr "Rapporten visar vad Clementine gjorde när programmet kraschade. Den innehåller koden som kördes och en del av innehållet i det minne som Clementine använde. I rapporten anges också versionsnumren för Clementine och operativsystemet samt vilken typ av processor du har."
 
 #: privacy.html:22
 msgid ""
 "Because it includes some of Clementine's memory, it can include file names, "
 "which can include your user name, and the titles of songs you were playing."
-msgstr ""
+msgstr "Eftersom rapporten innehåller delar av Clementines minne kan den också innehålla filnamn och titlar på låtar som du spelade. Ditt användarnamn kan ingå i filnamnen."
 
 #: privacy.html:23
 msgid ""
@@ -875,50 +875,50 @@ msgid ""
 "closing a playlist or connecting a device. These are described in fixed "
 "words written into Clementine, which never include your files, songs or "
 "anything else of yours."
-msgstr ""
+msgstr "Rapporten listar också de senaste åtgärderna före kraschen, till exempel att Clementine stängde en spellista eller anslöt en enhet. Åtgärderna beskrivs med fasta formuleringar som är inbyggda i Clementine. De beskrivningarna innehåller aldrig uppgifter om dina filer, dina låtar eller något annat som tillhör dig."
 
 #: privacy.html:24
 msgid ""
 "Reports are sent to Sentry, which stores them for us in the EU, without the "
 "IP address they were sent from, and deletes them after at most 90 days."
-msgstr ""
+msgstr "Rapporterna skickas till Sentry, som lagrar dem åt oss i EU utan den IP-adress de skickades från. Sentry raderar rapporterna senast efter 90 dagar."
 
 #: privacy.html:25
 msgid ""
 "They are used only to fix crashes, and only Clementine's developers can see "
 "them."
-msgstr ""
+msgstr "Rapporterna används bara för att åtgärda fel som orsakar krascher. Bara Clementines utvecklare kan se dem."
 
 #: privacy.html:27
 msgid "Updates"
-msgstr ""
+msgstr "Uppdateringar"
 
 #: privacy.html:29
 msgid ""
 "On macOS, Clementine asks whether it may check for updates automatically."
-msgstr ""
+msgstr "I macOS frågar Clementine om programmet får söka efter uppdateringar automatiskt."
 
 #: privacy.html:30
 msgid ""
 "Checking downloads a list of releases from data.clementine-player.org, which"
 " sees which version of Clementine you have."
-msgstr ""
+msgstr "Vid kontrollen hämtar Clementine en lista över utgåvor från data.clementine-player.org. Servern ser då vilken version av Clementine du har."
 
 #: privacy.html:31
 msgid ""
 "On Windows you can download new releases from this website, and on Linux "
 "your distribution's package manager updates Clementine."
-msgstr ""
+msgstr "I Windows kan du hämta nya versioner från den här webbplatsen. I Linux uppdateras Clementine av distributionens pakethanterare."
 
 #: privacy.html:33
 msgid "Clementine's own services"
-msgstr ""
+msgstr "Clementines egna tjänster"
 
 #: privacy.html:35
 msgid ""
 "Some features use services the Clementine project runs at data.clementine-"
 "player.org:"
-msgstr ""
+msgstr "Vissa funktioner använder tjänster som Clementine-projektet driver på data.clementine-player.org:"
 
 #: privacy.html:38
 msgid ""
@@ -927,7 +927,7 @@ msgid ""
 "with Google and Spotify on your behalf, so those services see only the "
 "artist's name, and keeps the answers for a while so it doesn't have to ask "
 "again."
-msgstr ""
+msgstr "Panelen ”Artistinformation” hämtar en biografi och foton av artisten du lyssnar på. Då skickas artistens namn och ditt valda språk till vår server. Servern söker åt dig hos Google och Spotify, så de tjänsterna får bara se artistens namn. Servern sparar svaren en stund för att slippa upprepa sökningen."
 
 #: privacy.html:39
 msgid ""
@@ -935,126 +935,137 @@ msgid ""
 " passes a one-time sign-in code back to Clementine on your computer. "
 "Clementine then signs in with the service directly, and the code can't be "
 "used again."
-msgstr ""
+msgstr "När du loggar in på Box eller Dropbox går svaret via vår server. Den skickar en engångskod för inloggning vidare till Clementine på din dator. Clementine loggar sedan in direkt hos tjänsten. Koden kan inte användas igen."
 
 #: privacy.html:40
 msgid ""
 "The Rainy Mood background stream and the Icecast radio directory are opened "
 "through our server, which counts how many times each is used, without "
 "recording who used it."
-msgstr ""
+msgstr "Bakgrundsströmmen Rainy Mood och radiokatalogen Icecast öppnas via vår server. Den räknar hur många gånger var och en av dem används utan att registrera vem som använder dem."
 
-#: privacy.html:43
+#: privacy.html:41
+msgid ""
+"If you pair an iPhone with Clementine and change what the phone keeps, "
+"Clementine asks our server to wake the phone, and it passes that on to "
+"Apple. It gets the address Apple gave the phone for this, and a message only"
+" the phone can read, and keeps neither. Android phones are woken without our"
+" server, through the push service the phone uses, such as Google's."
+msgstr "Om du parkopplar en iPhone med Clementine och ändrar vad som ska sparas på telefonen ber Clementine vår server att väcka telefonen. Servern skickar begäran vidare till Apple. Vår server får den adress som Apple har tilldelat telefonen för detta ändamål och ett meddelande som bara telefonen kan läsa. Servern sparar varken adressen eller meddelandet. Android-telefoner väcks utan att vår server är inblandad, via den pushtjänst som telefonen använder, till exempel Googles."
+
+#: privacy.html:44
 msgid ""
 "These services run on Google Cloud, which keeps a log of the requests made "
 "to them, including the IP address they came from, for 30 days. We use the "
 "logs only to keep the services running."
-msgstr ""
+msgstr "Tjänsterna körs i Google Cloud, som loggar förfrågningarna till dem och de IP-adresser som förfrågningarna kommer från. Loggarna sparas i 30 dagar. Vi använder dem bara för att hålla tjänsterna i drift."
 
-#: privacy.html:45
+#: privacy.html:46
 msgid "Services you choose to use"
-msgstr ""
+msgstr "Tjänster som du väljer att använda"
 
-#: privacy.html:47
+#: privacy.html:48
 msgid ""
 "Clementine sends requests straight to other services when you use the "
 "features that need them. Each sees your IP address and what Clementine asks "
 "it, and handles them under its own privacy policy:"
-msgstr ""
+msgstr "När du använder funktioner som behöver andra tjänster skickar Clementine förfrågningar direkt till dem. Varje tjänst ser din IP-adress och vad Clementine frågar efter. Tjänsten hanterar uppgifterna enligt sin egen integritetspolicy:"
 
-#: privacy.html:50
+#: privacy.html:51
 msgid ""
 "Last.fm: the songs you play, if you sign in to Last.fm and turn on "
 "scrobbling, and the song that's playing, when the song information pane "
 "shows information about it."
-msgstr ""
-
-#: privacy.html:51
-msgid ""
-"Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
-"album covers: the artist and album."
-msgstr ""
+msgstr "Last.fm får veta vilka låtar du spelar om du loggar in på Last.fm och aktiverar skrobbling. Last.fm får också veta vilken låt som spelas när panelen ”Låtinformation” visar uppgifter om den."
 
 #: privacy.html:52
 msgid ""
-"LRCLIB, when the song information pane shows lyrics: the song's title, "
-"artist, album and length."
-msgstr ""
+"Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
+"album covers: the artist and album."
+msgstr "När du söker efter albumomslag får Last.fm, MusicBrainz, Cover Art Archive och Discogs artistens namn och albumets titel."
 
 #: privacy.html:53
 msgid ""
-"AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
-" an audio fingerprint of the song, and the tags it finds."
-msgstr ""
+"LRCLIB, when the song information pane shows lyrics: the song's title, "
+"artist, album and length."
+msgstr "När panelen ”Låtinformation” visar låttexten får LRCLIB uppgifter om låtens titel, artist, album och längd."
 
 #: privacy.html:54
+msgid ""
+"AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
+" an audio fingerprint of the song, and the tags it finds."
+msgstr "När du ber Clementine att komplettera taggarna för en låt får AcoustID och MusicBrainz ett ljudfingeravtryck av låten och de taggar som hittas."
+
+#: privacy.html:55
 msgid ""
 "Internet radio, music and podcast services, such as SomaFM, Radio Browser, "
 "Jamendo, Magnatune, DI.fm and gpodder.net: what you browse, search for and "
 "play."
-msgstr ""
+msgstr "Tjänster för internetradio, musik och poddar, till exempel SomaFM, Radio Browser, Jamendo, Magnatune, DI.fm och gpodder.net, får veta vad du bläddrar bland, söker efter och spelar upp."
 
-#: privacy.html:55
+#: privacy.html:56
 msgid ""
 "Cloud storage and music servers you connect, such as Google Drive, Dropbox, "
 "OneDrive, Box, Seafile, Subsonic and Plex: the requests for your music "
 "there."
-msgstr ""
+msgstr "De molnlagringstjänster och musikservrar som du ansluter till, till exempel Google Drive, Dropbox, OneDrive, Box, Seafile, Subsonic och Plex, tar emot förfrågningar om den musik du har där."
 
-#: privacy.html:58
+#: privacy.html:59
 msgid ""
 "The user names, passwords and sign-in tokens you give Clementine for these "
 "services are kept in Clementine's settings on your computer, and are sent "
 "only to the service they belong to."
-msgstr ""
+msgstr "De användarnamn, lösenord och inloggningstoken som du anger i Clementine för dessa tjänster sparas i Clementines inställningar på din dator. Varje uppgift skickas bara till den tjänst som den hör till."
 
-#: privacy.html:60
+#: privacy.html:61
 msgid "Your local network"
-msgstr ""
-
-#: privacy.html:62
-msgid ""
-"Clementine finds AirPlay and Sonos speakers on your local network, and sends"
-" music only to the ones you choose."
-msgstr ""
+msgstr "Ditt lokala nätverk"
 
 #: privacy.html:63
 msgid ""
-"If you turn on the network remote, Clementine Remote on your phone can "
-"control it, browse your library and download songs from it."
-msgstr ""
+"Clementine finds AirPlay and Sonos speakers on your local network, and sends"
+" music only to the ones you choose."
+msgstr "Clementine hittar AirPlay- och Sonos-högtalare i ditt lokala nätverk och skickar bara musik till de högtalare du väljer."
 
 #: privacy.html:64
-msgid "This all stays on your local network."
-msgstr ""
+msgid ""
+"If you turn on the network remote, Clementine Remote on your phone can "
+"control it, browse your library and download songs from it."
+msgstr "Om du aktiverar nätverksfjärrkontrollen kan du använda Clementine Remote på telefonen för att styra Clementine, bläddra i musikbiblioteket och hämta låtar därifrån."
 
-#: privacy.html:66
+#: privacy.html:65
+msgid ""
+"This all stays on your local network, apart from waking a paired phone, as "
+"described above."
+msgstr "Allt detta sker inom ditt lokala nätverk, utom när en parkopplad telefon väcks på det sätt som beskrivs ovan."
+
+#: privacy.html:67
 msgid "This website"
-msgstr ""
+msgstr "Den här webbplatsen"
 
-#: privacy.html:68
+#: privacy.html:69
 msgid ""
 "This website has no analytics, advertising or cookies. It runs on Google "
 "Cloud, which keeps a log of the pages requested, including the IP address "
 "they came from, for 30 days."
-msgstr ""
-
-#: privacy.html:69
-msgid "Pages in Burmese load a font from Google Fonts."
-msgstr ""
+msgstr "Den här webbplatsen använder varken besöksanalys, reklam eller kakor. Den körs i Google Cloud, som loggar vilka sidor som begärs och från vilka IP-adresser. Loggarna sparas i 30 dagar."
 
 #: privacy.html:70
+msgid "Pages in Burmese load a font from Google Fonts."
+msgstr "Sidor på burmesiska läser in ett teckensnitt från Google Fonts."
+
+#: privacy.html:71
 msgid "Downloads come from GitHub, which has its own privacy policy."
-msgstr ""
+msgstr "Filerna hämtas från GitHub, som har en egen integritetspolicy."
 
-#: privacy.html:72
+#: privacy.html:73
 msgid "More information"
-msgstr ""
-
-#: privacy.html:75
-msgid "Clementine's source code, where you can check all of this"
-msgstr ""
+msgstr "Mer information"
 
 #: privacy.html:76
+msgid "Clementine's source code, where you can check all of this"
+msgstr "Clementines källkod, där du kan kontrollera allt detta"
+
+#: privacy.html:77
 msgid "Questions: open an issue on GitHub"
-msgstr ""
+msgstr "Har du frågor? Skapa ett ärende på GitHub"

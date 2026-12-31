@@ -12,9 +12,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:53+0000\n"
+"POT-Creation-Date: 2026-12-26 16:33+0000\n"
 "PO-Revision-Date: 2011-10-27 20:15+0000\n"
-"Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2026\n"
+"Last-Translator: titus <titus0818@gmail.com>, 2015\n"
 "Language-Team: Romanian (http://app.transifex.com/davidsansome/clementine/language/ro/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -170,7 +170,7 @@ msgstr "Răsfoirea colecției din aplicația pentru Android"
 #: data.py:24
 #, python-format
 msgid "The library on %(platform)s"
-msgstr "Colecția de pe %(platform)s"
+msgstr "Colecția din %(platform)s"
 
 #: data.py:25
 #, python-format
@@ -932,117 +932,128 @@ msgid ""
 "recording who used it."
 msgstr "Fluxul de fundal „Rainy Mood” și directorul de posturi radio Icecast sunt accesate prin intermediul serverului nostru, care înregistrează de câte ori este utilizat fiecare dintre ele, fără a înregistra identitatea utilizatorului."
 
-#: privacy.html:43
+#: privacy.html:41
+msgid ""
+"If you pair an iPhone with Clementine and change what the phone keeps, "
+"Clementine asks our server to wake the phone, and it passes that on to "
+"Apple. It gets the address Apple gave the phone for this, and a message only"
+" the phone can read, and keeps neither. Android phones are woken without our"
+" server, through the push service the phone uses, such as Google's."
+msgstr "Dacă asociați un iPhone cu Clementine și schimbați ceea ce păstrează telefonul, Clementine solicită serverului nostru să avizeze telefonul, iar acesta transmite mai departe solicitarea către Apple. Primește adresa pe care Apple a atribuit-o telefonului în acest scop și un mesaj pe care doar telefonul îl poate citi și nu păstrează niciuna dintre aceste informații. Telefoanele Android sunt avizate fără serverul nostru, prin serviciul de notificări „push” folosit de telefon, cum ar fi cel de la Google."
+
+#: privacy.html:44
 msgid ""
 "These services run on Google Cloud, which keeps a log of the requests made "
 "to them, including the IP address they came from, for 30 days. We use the "
 "logs only to keep the services running."
 msgstr "Aceste servicii funcționează pe Google Cloud, care păstrează un jurnal al solicitărilor primite, inclusiv adresa IP de la care provin, timp de 30 de zile. Utilizăm aceste jurnale exclusiv pentru a asigura funcționarea serviciilor."
 
-#: privacy.html:45
+#: privacy.html:46
 msgid "Services you choose to use"
 msgstr "Serviciile pe care alegeți să le utilizați"
 
-#: privacy.html:47
+#: privacy.html:48
 msgid ""
 "Clementine sends requests straight to other services when you use the "
 "features that need them. Each sees your IP address and what Clementine asks "
 "it, and handles them under its own privacy policy:"
 msgstr "Clementine trimite solicitări direct către alte servicii atunci când utilizați funcțiile care necesită acest lucru. Fiecare dintre acestea vede adresa dvs. IP și solicitările trimise de Clementine și le gestionează în conformitate cu propria politică de confidențialitate:"
 
-#: privacy.html:50
+#: privacy.html:51
 msgid ""
 "Last.fm: the songs you play, if you sign in to Last.fm and turn on "
 "scrobbling, and the song that's playing, when the song information pane "
 "shows information about it."
 msgstr "Last.fm: melodiile pe care le ascutați, dacă vă autentificați pe Last.fm și activați funcția de scrobbling, precum și melodia care se redă în acel moment, atunci când panoul de informații despre melodie afișează detalii despre aceasta."
 
-#: privacy.html:51
+#: privacy.html:52
 msgid ""
 "Last.fm, MusicBrainz, the Cover Art Archive and Discogs, when you look for "
 "album covers: the artist and album."
 msgstr "Last.fm, MusicBrainz, Cover Art Archive și Discogs, atunci când căutați coperți de albume: artistul și albumul."
 
-#: privacy.html:52
+#: privacy.html:53
 msgid ""
 "LRCLIB, when the song information pane shows lyrics: the song's title, "
 "artist, album and length."
 msgstr "LRCLIB, atunci când panoul cu informații despre melodie afișează versurile: titlul melodiei, interpretul, albumul și durata."
 
-#: privacy.html:53
+#: privacy.html:54
 msgid ""
 "AcoustID and MusicBrainz, when you ask Clementine to complete a song's tags:"
 " an audio fingerprint of the song, and the tags it finds."
 msgstr "AcoustID și MusicBrainz, atunci când îi cereți aplicației Clementine să completeze etichetele unei melodii: o amprentă audio a melodiei și etichetele pe care le găsește."
 
-#: privacy.html:54
+#: privacy.html:55
 msgid ""
 "Internet radio, music and podcast services, such as SomaFM, Radio Browser, "
 "Jamendo, Magnatune, DI.fm and gpodder.net: what you browse, search for and "
 "play."
 msgstr "Servicii de radio prin Internet, servicii de muzică și podcasturi, precum SomaFM, Radio Browser, Jamendo, Magnatune, DI.fm și gpodder.net: ceea ce răsfoiți, căutați și redați."
 
-#: privacy.html:55
+#: privacy.html:56
 msgid ""
 "Cloud storage and music servers you connect, such as Google Drive, Dropbox, "
 "OneDrive, Box, Seafile, Subsonic and Plex: the requests for your music "
 "there."
 msgstr "Serviciile de stocare în cloud și serverele de muzică la care te conectezi, precum Google Drive, Dropbox, OneDrive, Box, Seafile, Subsonic și Plex: de acolo provin solicitările privind muzica dvs."
 
-#: privacy.html:58
+#: privacy.html:59
 msgid ""
 "The user names, passwords and sign-in tokens you give Clementine for these "
 "services are kept in Clementine's settings on your computer, and are sent "
 "only to the service they belong to."
 msgstr "Numele de utilizator, parolele și tokenurile de autentificare pe care le furnizați aplicației Clementine pentru aceste servicii sunt stocate în opțiunile configurației Clementine de pe calculatorul dvs. și sunt transmise exclusiv serviciului căruia îi revin."
 
-#: privacy.html:60
+#: privacy.html:61
 msgid "Your local network"
 msgstr "Rețeaua dvs. locală"
 
-#: privacy.html:62
+#: privacy.html:63
 msgid ""
 "Clementine finds AirPlay and Sonos speakers on your local network, and sends"
 " music only to the ones you choose."
 msgstr "Clementine detectează difuzoarele AirPlay și Sonos din rețeaua ta locală și transmite muzică doar către cele pe care le alegi."
 
-#: privacy.html:63
+#: privacy.html:64
 msgid ""
 "If you turn on the network remote, Clementine Remote on your phone can "
 "control it, browse your library and download songs from it."
-msgstr "Dacă activați funcția de control de la distanță prin rețea, aplicația Clementine Remote de pe telefonul dvs. o poate controla, vă poate permite să răsfoiți biblioteca și să descărcați melodii din aceasta."
+msgstr "Dacă activați funcția de control de la distanță prin rețea, aplicația Clementine Remote de pe telefonul dvs. o poate controla, vă poate permite să răsfoiți colecția și să descărcați melodii din aceasta."
 
-#: privacy.html:64
-msgid "This all stays on your local network."
-msgstr "Toate aceste date rămân în rețeaua dvs. locală."
+#: privacy.html:65
+msgid ""
+"This all stays on your local network, apart from waking a paired phone, as "
+"described above."
+msgstr "Toate acestea rămân în rețeaua dvs. locală, cu excepția avizării unui telefon asociat, așa cum este descris mai sus."
 
-#: privacy.html:66
+#: privacy.html:67
 msgid "This website"
 msgstr "Acest sit web"
 
-#: privacy.html:68
+#: privacy.html:69
 msgid ""
 "This website has no analytics, advertising or cookies. It runs on Google "
 "Cloud, which keeps a log of the pages requested, including the IP address "
 "they came from, for 30 days."
 msgstr "Acest sit web nu conține instrumente de analiză, publicitate sau cookie-uri. Acesta funcționează pe Google Cloud, care păstrează un jurnal al paginilor accesate, inclusiv adresa IP de la care provin, timp de 30 de zile."
 
-#: privacy.html:69
+#: privacy.html:70
 msgid "Pages in Burmese load a font from Google Fonts."
 msgstr "Paginile în limba birmană încarcă un font din Google Fonts."
 
-#: privacy.html:70
+#: privacy.html:71
 msgid "Downloads come from GitHub, which has its own privacy policy."
 msgstr "Descărcările provin din GitHub, care are propria politică de confidențialitate."
 
-#: privacy.html:72
+#: privacy.html:73
 msgid "More information"
 msgstr "Mai multe informații"
 
-#: privacy.html:75
+#: privacy.html:76
 msgid "Clementine's source code, where you can check all of this"
 msgstr "Codul sursă al Clementine, unde puteți verifica toate aceste informații"
 
-#: privacy.html:76
+#: privacy.html:77
 msgid "Questions: open an issue on GitHub"
 msgstr "Întrebări: deschideți o solicitare în GitHub"
